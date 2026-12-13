@@ -77,14 +77,15 @@ export default async function LeadPage({ params, searchParams }) {
         <h2>Prezzo</h2>
         <div className="price-box">
           <div className="price-row"><span>Ispezione</span><span>{euro(l.prezzo_base)}</span></div>
-          <div className="price-row"><span>Rimborso km</span><span>{euro(l.rimborso_km)}</span></div>
+          <div className="price-row"><span>Rimborso chilometrico</span><span>{euro(l.rimborso_km)}</span></div>
           <div className="price-row price-total"><span>Totale</span><span>{euro(l.totale)}</span></div>
         </div>
         {modificabile ? (
           <form action={saveRimborso}>
             <input type="hidden" name="id" value={l.id} />
             <div className="field">
-              <label htmlFor="rimborso">Rimborso chilometrico (€)</label>
+              <label htmlFor="rimborso">Importo del rimborso (€)</label>
+              <p className="muted small" style={{ margin: '0 0 6px' }}>Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
               <input id="rimborso" name="rimborso" type="text" inputMode="decimal" defaultValue={String(Number(l.rimborso_km).toFixed(2)).replace('.', ',')} />
             </div>
             <button className="btn btn-block" type="submit">Aggiorna totale</button>
@@ -98,7 +99,7 @@ export default async function LeadPage({ params, searchParams }) {
         <div className="card">
           <h2>Link per pagare e prenotare</h2>
           {Number(l.rimborso_km) === 0 && (
-            <div className="flash" style={{ background: 'var(--amber-bg)', color: 'var(--amber)' }}>Il rimborso km è 0 €: impostalo prima di inviare il link se serve.</div>
+            <div className="flash" style={{ background: 'var(--amber-bg)', color: 'var(--amber)' }}>Il rimborso chilometrico è 0 €: impostalo prima di inviare il link se serve.</div>
           )}
           {url ? (
             <>

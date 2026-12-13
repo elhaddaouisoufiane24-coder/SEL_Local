@@ -418,7 +418,6 @@
     text-align:center;
     padding:0 8px;
   }
-  .review-chip .stars{color:var(--ink); letter-spacing:1px; font-size:13px; flex-shrink:0;}
   .review-chip p{margin:0; font-size:14px; color:var(--text-muted);}
   .review-chip strong{color:var(--text); font-weight:600;}
 
@@ -537,7 +536,6 @@
     gap:16px;
   }
   .testimonial-card:hover{transform:scale(1.02);}
-  .testimonial-card .stars{color:var(--ink); font-size:14px; letter-spacing:2px; margin:0;}
   .testimonial-card p{font-size:15px; line-height:1.65; font-style:normal; color:var(--ink); margin:0;}
   .testimonial-author{font-size:13px; font-weight:500; color:var(--ink-muted); margin-top:auto;}
 
@@ -1370,16 +1368,13 @@
   <div class="reviews-carousel" id="reviewsCarousel">
     <div class="reviews-track" id="reviewsTrack">
       <div class="review-chip">
-        <span class="stars">★★★★★</span>
-        <p>"Ha scoperto km scalati alla diagnosi in meno di cinque minuti. Mi ha salvato da un errore da tremila euro." — <strong>Luca M.</strong> · Padova</p>
+        <p>"Durante il controllo è stato trovato un problema al sistema SOS (circa 500€). Abbiamo usato i difetti per trattare il prezzo: lo consiglio." <strong>Giulio Boscaro</strong> · Cupra Formentor</p>
       </div>
       <div class="review-chip">
-        <span class="stars">★★★★★</span>
-        <p>"Ha trovato un problema alle sospensioni che il venditore diceva non esserci. Ho ritrattato il prezzo e risparmiato." — <strong>Davide R.</strong> · Verona</p>
+        <p>"Dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Sono ancora convinto di aver fatto la scelta giusta." <strong>Ayoub Zailaf</strong> · Volkswagen Passat</p>
       </div>
       <div class="review-chip">
-        <span class="stars">★★★★★</span>
-        <p>"Mi sono sentita protetta dall'inizio alla fine. Ha controllato tutto quello che non avrei mai saputo guardare." — <strong>Sara V.</strong> · Treviso</p>
+        <p>"Durante l'ispezione è stata individuata una crepa nel faro anteriore. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore." <strong>Victor L.</strong> · Faro Full LED Matrix</p>
       </div>
     </div>
   </div>
@@ -1471,7 +1466,7 @@
           <div class="path-price">
             <span class="price-old">249 €</span>
             <span class="price-new" data-prezzo>149 €</span>
-            <span class="price-note">+ rimborso chilometrico, che ti comunichiamo prima di confermare</span>
+            <span class="price-note">Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</span>
           </div>
           <a href="#form" class="btn btn-primary btn-block">Prenota l'ispezione →</a>
         </div>
@@ -1717,7 +1712,7 @@
           <div class="field">
             <label for="comuneInput">Comune dove si trova l'auto</label>
             <input type="text" id="comuneInput" name="comune" placeholder="Es. Verona" autocomplete="off" required>
-            <p class="field-hint">Ci serve per organizzare l'appuntamento. Il rimborso chilometrico te lo comunichiamo noi quando ti ricontattiamo.</p>
+            <p class="field-hint">Ci serve per organizzare l'appuntamento. Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
           </div>
 
           <div class="form-nav">
@@ -1818,19 +1813,16 @@
     <span class="eyebrow center" style="display:block; text-align:center;">Cosa dicono i clienti</span>
     <div class="testimonial-row">
       <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Stavo per comprare un'auto con i km scalati. L'ha scoperto alla diagnosi in meno di cinque minuti. Mi ha salvato da un errore da tremila euro."</p>
-        <span class="testimonial-author">Luca M. · Padova</span>
+        <p>"Sono andato a vedere una Cupra Formentor insieme a AutoInspecta. Durante il controllo è stato trovato un problema al sistema SOS, che richiedeva la sostituzione dell'antenna (circa 500€). Sono state notate anche una gomma diversa dalle altre e una bocchetta dell'aria posteriore rotta. Tutte cose che personalmente non avrei notato. Alla fine abbiamo utilizzato questi difetti per trattare il prezzo con il venditore. Esperienza molto positiva, lo consiglio."</p>
+        <span class="testimonial-author">Giulio Boscaro · Cupra Formentor</span>
       </div>
       <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Ha trovato un problema alle sospensioni che il venditore diceva non esserci. Ho ritrattato il prezzo e ho risparmiato. Vale ogni euro."</p>
-        <span class="testimonial-author">Davide R. · Verona</span>
+        <p>"Cercavo una Passat per la famiglia e avevo trovato parecchi annunci, ma non essendo esperto di auto avevo sempre paura di prendere una fregatura. Mi sono affidato ad AutoInspecta e dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Ormai ho percorso 100.000 km da quando l'ho acquistata e sono ancora convinto di aver fatto la scelta giusta. Servizio che rifarei sicuramente."</p>
+        <span class="testimonial-author">Ayoub Zailaf · Volkswagen Passat</span>
       </div>
       <div class="testimonial-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Non avevo la minima competenza meccanica. Mi sono sentita protetta dall'inizio alla fine. Ha controllato tutto quello che non avrei mai saputo guardare."</p>
-        <span class="testimonial-author">Sara V. · Treviso</span>
+        <p>"Ho contattato AutoInspecta per controllare un'auto che volevo acquistare. Durante l'ispezione è stata individuata una crepa nel faro anteriore. Non pensavo minimamente che un faro potesse costare così tanto, soprattutto perché era un Full LED Matrix. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore e alla fine ho concluso l'acquisto. Molto utile avere qualcuno competente al proprio fianco prima di spendere certe cifre."</p>
+        <span class="testimonial-author">Victor L. · Faro Full LED Matrix</span>
       </div>
     </div>
   </div>
@@ -1888,7 +1880,7 @@
           <li><a href="/privacy.html">Privacy Policy</a></li>
           <li><a href="/cookie-policy.html">Cookie Policy</a></li>
           <li><a href="#" data-cookie-prefs>Preferenze cookie</a></li>
-          <li><a href="#">Termini e condizioni</a></li>
+          <li><a href="/termini.html">Termini e condizioni</a></li>
         </ul>
       </div>
       <div>
@@ -2820,11 +2812,11 @@
     },
     {
       q: "Come viene calcolato il rimborso chilometrico?",
-      a: "In base ai chilometri del percorso di andata e ritorno dalla nostra base operativa al comune in cui si trova l'auto, a 0,65 € al chilometro (pedaggi stimati inclusi). Lo vedi nel form subito dopo aver indicato il comune."
+      a: "Rimborso chilometrico: 0,65 €/km, pedaggi inclusi."
     },
     {
       q: "Quanto costa l'ispezione?",
-      a: "Il prezzo di lancio è 149 €, a cui si aggiunge il rimborso chilometrico calcolato nel form in base alla distanza. Nessun altro costo nascosto."
+      a: "Il prezzo di lancio è 149 €. Rimborso chilometrico: 0,65 €/km, pedaggi inclusi. Nessun altro costo nascosto."
     },
     {
       q: "Quando e come si paga il servizio?",

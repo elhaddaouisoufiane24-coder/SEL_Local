@@ -125,7 +125,7 @@ Prima di andare live: completa `CONSULENZA_PROSSIMI_PASSI` in `lib/email.js` (ca
 2. Su Vercel (ambiente *Production*) sostituisci `STRIPE_SECRET_KEY` con `sk_live_...` e `STRIPE_WEBHOOK_SECRET` con quello live.
 3. Verifica `NEXT_PUBLIC_SITE_URL` (dominio definitivo) e il dominio Resend.
 4. Rifai un pagamento reale di prova e rimborsalo da Stripe.
-5. Compila i campi tra `[ ]` in `public/privacy.html` (titolare, P.IVA, conservazione) e fai rivedere il testo da un consulente.
+5. Compila i campi tra `[ ]` in `public/privacy.html` (conservazione, trasferimenti) e fai rivedere il testo da un consulente.
 
 ## Struttura
 

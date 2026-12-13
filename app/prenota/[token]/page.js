@@ -129,6 +129,7 @@ export default async function PrenotaPage({ params, searchParams }) {
           <div className="price-row"><span>Rimborso chilometrico</span><span>{euro(lead.rimborso_km)}</span></div>
           <div className="price-row price-total"><span>Totale</span><span>{euro(lead.totale)}</span></div>
         </div>
+        <p className="muted small">Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
         <form action={payAction}>
           <input type="hidden" name="token" value={token} />
           <button className="btn btn-block" type="submit">Paga e scegli la data</button>
