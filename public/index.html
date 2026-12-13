@@ -413,11 +413,12 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:8px;
-    flex-wrap:wrap;
+    flex-direction:column;
+    gap:6px;
     text-align:center;
     padding:0 8px;
   }
+  .review-chip-author{font-size:13px; color:var(--text-muted);}
   .review-chip p{margin:0; font-size:14px; color:var(--text-muted);}
   .review-chip strong{color:var(--text); font-weight:600;}
 
@@ -1368,13 +1369,16 @@
   <div class="reviews-carousel" id="reviewsCarousel">
     <div class="reviews-track" id="reviewsTrack">
       <div class="review-chip">
-        <p>"Durante il controllo è stato trovato un problema al sistema SOS (circa 500€). Abbiamo usato i difetti per trattare il prezzo: lo consiglio." <strong>Giulio Boscaro</strong> · Cupra Formentor</p>
+        <p>"Durante il controllo è stato trovato un problema al sistema SOS (circa 500€). Abbiamo usato i difetti per trattare il prezzo: lo consiglio."</p>
+        <span class="review-chip-author"><strong>Giulio B.</strong> · Cupra Formentor</span>
       </div>
       <div class="review-chip">
-        <p>"Dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Sono ancora convinto di aver fatto la scelta giusta." <strong>Ayoub Zailaf</strong> · Volkswagen Passat</p>
+        <p>"Dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Sono ancora convinto di aver fatto la scelta giusta."</p>
+        <span class="review-chip-author"><strong>Ayoub Z.</strong> · Volkswagen Passat</span>
       </div>
       <div class="review-chip">
-        <p>"Durante l'ispezione è stata individuata una crepa nel faro anteriore. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore." <strong>Victor L.</strong> · Faro Full LED Matrix</p>
+        <p>"Durante l'ispezione è stata individuata una crepa nel faro anteriore. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore."</p>
+        <span class="review-chip-author"><strong>Victor L.</strong> · BMW 320d</span>
       </div>
     </div>
   </div>
@@ -1661,7 +1665,7 @@
   <div class="container">
     <span class="eyebrow center" style="display:block; text-align:center;">Richiedi il controllo</span>
     <h2 class="center">Raccontaci che auto stai valutando.</h2>
-    <p class="center section-lead">Compila il form: un tecnico specializzato AutoInspecta ti ricontatterà a breve.</p>
+    <p class="center section-lead">Compila il form: un tecnico specializzato AutoInspecta ti ricontatterà entro 24 ore.</p>
 
     <div class="form-wrap reveal">
       <div class="form-progress">
@@ -1760,7 +1764,7 @@
         <div class="form-success-icon">
           <svg class="ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
-        <p>Grazie! Un tecnico specializzato AutoInspecta ti contatterà a breve per fissare il controllo.</p>
+        <p>Grazie! Un tecnico specializzato AutoInspecta ti contatterà entro 24 ore per fissare il controllo.</p>
       </div>
 
       <p class="form-microcopy" id="formMicrocopy">I tuoi dati sono trattati con riservatezza e usati solo per ricontattarti.</p>
@@ -1814,15 +1818,15 @@
     <div class="testimonial-row">
       <div class="testimonial-card reveal">
         <p>"Sono andato a vedere una Cupra Formentor insieme a AutoInspecta. Durante il controllo è stato trovato un problema al sistema SOS, che richiedeva la sostituzione dell'antenna (circa 500€). Sono state notate anche una gomma diversa dalle altre e una bocchetta dell'aria posteriore rotta. Tutte cose che personalmente non avrei notato. Alla fine abbiamo utilizzato questi difetti per trattare il prezzo con il venditore. Esperienza molto positiva, lo consiglio."</p>
-        <span class="testimonial-author">Giulio Boscaro · Cupra Formentor</span>
+        <span class="testimonial-author">Giulio B. · Cupra Formentor</span>
       </div>
       <div class="testimonial-card reveal">
         <p>"Cercavo una Passat per la famiglia e avevo trovato parecchi annunci, ma non essendo esperto di auto avevo sempre paura di prendere una fregatura. Mi sono affidato ad AutoInspecta e dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Ormai ho percorso 100.000 km da quando l'ho acquistata e sono ancora convinto di aver fatto la scelta giusta. Servizio che rifarei sicuramente."</p>
-        <span class="testimonial-author">Ayoub Zailaf · Volkswagen Passat</span>
+        <span class="testimonial-author">Ayoub Z. · Volkswagen Passat</span>
       </div>
       <div class="testimonial-card reveal">
         <p>"Ho contattato AutoInspecta per controllare un'auto che volevo acquistare. Durante l'ispezione è stata individuata una crepa nel faro anteriore. Non pensavo minimamente che un faro potesse costare così tanto, soprattutto perché era un Full LED Matrix. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore e alla fine ho concluso l'acquisto. Molto utile avere qualcuno competente al proprio fianco prima di spendere certe cifre."</p>
-        <span class="testimonial-author">Victor L. · Faro Full LED Matrix</span>
+        <span class="testimonial-author">Victor L. · BMW 320d</span>
       </div>
     </div>
   </div>
@@ -2804,7 +2808,7 @@
     },
     {
       q: "Chi mi contatta e in quanto tempo?",
-      a: "Ti contatta un tecnico specializzato AutoInspecta, al numero di telefono che indichi nel form. Tempi di ricontatto: [DA COMPLETARE]."
+      a: "Ti contatta un tecnico specializzato AutoInspecta, al numero di telefono che indichi nel form, entro 24 ore."
     },
     {
       q: "Come viene fissato l'appuntamento?",
@@ -2820,11 +2824,11 @@
     },
     {
       q: "Quando e come si paga il servizio?",
-      a: "Modalità e momento del pagamento vengono definiti durante la chiamata con il tecnico. Online non è richiesto alcun pagamento."
+      a: "Compilando il form non paghi nulla: ti ricontattiamo entro 24 ore. Paghi l'ispezione solo dopo averla confermata, tramite un link che ti inviamo noi."
     },
     {
       q: "Cosa contiene il report?",
-      a: "Una valutazione chiara dell'auto, con foto e un report dettagliato dei controlli effettuati, per decidere in modo consapevole. [DA COMPLETARE: elenco preciso dei contenuti del report]"
+      a: "Un report con foto, l'esito dei controlli effettuati, il resoconto finale e le nostre indicazioni, per decidere in modo consapevole."
     },
     {
       q: "Quanto dura il controllo?",
@@ -2852,7 +2856,7 @@
     },
     {
       q: "Potete aiutarmi anche prima di scegliere l'auto?",
-      a: "Sì, possiamo aiutarti a capire cosa cercare in base a esigenze, budget e percorrenza. [DA COMPLETARE: come richiedere questa consulenza]"
+      a: "Sì, con la consulenza da 29,99 € ti aiutiamo a capire cosa cercare in base a come userai l'auto. La richiedi dal pulsante «Scopri come possiamo aiutarti», rispondendo a qualche domanda."
     }
   ];
 
