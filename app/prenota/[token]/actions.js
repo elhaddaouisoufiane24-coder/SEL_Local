@@ -13,6 +13,7 @@ export async function payAction(formData) {
   if (!lead) redirect(`/prenota/${encodeURIComponent(token)}`);
   if (!['nuova', 'link_inviato'].includes(lead.stato)) redirect(`/prenota/${token}`);
   if (lead.token_scadenza && new Date(lead.token_scadenza) < new Date()) redirect(`/prenota/${token}`);
+  if (formData.get('consenso_recesso') !== 'on') redirect(`/prenota/${token}?consenso=1`);
 
   let url;
   try {

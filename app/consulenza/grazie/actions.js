@@ -10,6 +10,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 export async function retryConsulenzaPayment(formData) {
   const id = String(formData.get('id') || '');
   if (!UUID_RE.test(id)) redirect('/');
+  if (formData.get('consenso_recesso') !== 'on') redirect(`/consulenza/grazie?c=${id}&annullato=1`);
   const { data: c } = await adminClient().from('consulenze').select('*').eq('id', id).maybeSingle();
   if (!c || c.stato !== 'in_attesa_pagamento') redirect(`/consulenza/grazie?c=${id}`);
 

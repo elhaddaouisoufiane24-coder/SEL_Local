@@ -83,4 +83,8 @@ dl.kv dt{color:var(--text-muted); font-size:14px;} dl.kv dd{margin:0; font-weigh
 .hero-card{text-align:center;}
 .hero-card .icon{width:56px; height:56px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:26px;}
 .cal-frame{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:6px; min-height:560px; overflow:hidden;}
+.consent{margin:12px 0; text-align:left;}
+.consent label{display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; cursor:pointer;}
+.consent input{flex:0 0 20px; width:20px; height:20px; margin:2px 0 0; accent-color:var(--accent);}
+.consent a{color:var(--accent); text-decoration:underline;}
 @media (min-width:640px){ h1{font-size:28px;} .wrap{padding:24px 16px;} }

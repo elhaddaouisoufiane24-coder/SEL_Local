@@ -1,6 +1,6 @@
 import { adminClient } from '@/lib/supabase/admin';
 import { stripe, settleSession } from '@/lib/stripe';
-import { euro, formatDateTime, SERVIZIO_LABEL } from '@/lib/format';
+import { euro, formatDateTime, SERVIZIO_LABEL, CONSENSO_RECESSO } from '@/lib/format';
 import { payAction } from './actions';
 import CalEmbed from './CalEmbed';
 
@@ -121,6 +121,7 @@ export default async function PrenotaPage({ params, searchParams }) {
         <p className="muted">Paga in modo sicuro con Stripe e subito dopo scegli giorno e ora del controllo.</p>
         {sp?.annullato && <div className="flash err">Pagamento annullato: puoi riprovare quando vuoi.</div>}
         {sp?.errore && <div className="flash err">Si è verificato un errore. Riprova tra un momento.</div>}
+        {sp?.consenso && <div className="flash err">Per pagare spunta la casella qui sotto.</div>}
       </div>
       <Riepilogo lead={lead} />
       <div className="card">
@@ -132,6 +133,12 @@ export default async function PrenotaPage({ params, searchParams }) {
         <p className="muted small">Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
         <form action={payAction}>
           <input type="hidden" name="token" value={token} />
+          <div className="consent">
+            <label>
+              <input type="checkbox" name="consenso_recesso" required />
+              <span>{CONSENSO_RECESSO} Ho letto e accetto i <a href="/termini.html" target="_blank" rel="noopener">Termini e condizioni</a>.</span>
+            </label>
+          </div>
           <button className="btn btn-block" type="submit">Paga e scegli la data</button>
         </form>
         <p className="muted small" style={{ marginTop: 12, marginBottom: 0 }}>Carta, Apple Pay e Google Pay. Il pagamento è gestito da Stripe.</p>

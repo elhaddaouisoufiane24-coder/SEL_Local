@@ -1980,6 +1980,12 @@
           <span>Ho letto l'<a href="/privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</span>
         </label>
       </div>
+      <div class="consent">
+        <label for="czRecesso">
+          <input type="checkbox" id="czRecesso" name="consenso_recesso" required>
+          <span>Chiedo che il servizio sia eseguito anche prima dei 14 giorni previsti per il recesso e so che, una volta completato, non potrò più recedere. Ho letto e accetto i <a href="/termini.html" target="_blank" rel="noopener">Termini e condizioni</a>.</span>
+        </label>
+      </div>
 
       <p class="field-error" id="czError" role="alert" hidden></p>
 
@@ -2668,6 +2674,7 @@
         auto_preferite: czValue('auto_preferite'),
         link_annunci: czValue('link_annunci'),
         consenso_privacy: document.getElementById('czPrivacy').checked,
+        consenso_recesso: document.getElementById('czRecesso').checked,
         sito_web: czValue('sito_web')
       })
     })

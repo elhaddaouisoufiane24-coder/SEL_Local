@@ -81,7 +81,7 @@ test('whatsappNumber', () => {
 const consulenza = {
   nome: 'Mario', cognome: 'Rossi', email: 'Mario@Esempio.it', telefono: '333 1234567',
   percorrenza: '10_20k', uso_prevalente: 'misto', comune_residenza: ' Padova ', blocchi_traffico: 'non_so',
-  auto_preferite: 'Golf\nOctavia', link_annunci: '', consenso_privacy: true,
+  auto_preferite: 'Golf\nOctavia', link_annunci: '', consenso_privacy: true, consenso_recesso: true,
 };
 
 test('validateConsulenzaPayload: payload del modale', () => {
@@ -106,6 +106,13 @@ test('validateConsulenzaPayload: consenso privacy obbligatorio', () => {
   const r = validateConsulenzaPayload({ ...consulenza, consenso_privacy: 'true' });
   assert.equal(r.ok, false);
   assert.ok(r.errors.consenso_privacy);
+});
+
+test('validateConsulenzaPayload: casella sul recesso obbligatoria e non salvata nel database', () => {
+  const r = validateConsulenzaPayload({ ...consulenza, consenso_recesso: false });
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.consenso_recesso);
+  assert.equal('consenso_recesso' in validateConsulenzaPayload(consulenza).data, false);
 });
 
 test('parseLinkAnnunci: uno per riga, solo http(s), massimo 10', () => {

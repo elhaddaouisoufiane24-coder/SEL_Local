@@ -1,7 +1,7 @@
 import { adminClient } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe';
 import { settleConsulenzaSession } from '@/lib/consulenze';
-import { euro } from '@/lib/format';
+import { euro, CONSENSO_RECESSO } from '@/lib/format';
 import { CONSULENZA_PROSSIMI_PASSI } from '@/lib/email';
 import { retryConsulenzaPayment } from './actions';
 import PixelPurchase from './PixelPurchase';
@@ -78,6 +78,12 @@ export default async function ConsulenzaGrazie({ searchParams }) {
           {sp?.errore && <div className="flash err">Si è verificato un errore. Riprova tra un momento.</div>}
           <form action={retryConsulenzaPayment}>
             <input type="hidden" name="id" value={c.id} />
+            <div className="consent">
+              <label>
+                <input type="checkbox" name="consenso_recesso" required />
+                <span>{CONSENSO_RECESSO} Ho letto e accetto i <a href="/termini.html" target="_blank" rel="noopener">Termini e condizioni</a>.</span>
+              </label>
+            </div>
             <button className="btn btn-block" type="submit">Paga {euro(c.prezzo)}</button>
           </form>
         </Message>
