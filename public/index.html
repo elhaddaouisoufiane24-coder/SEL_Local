@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autoinspecta — Al tuo fianco prima di comprare un'auto usata</title>
+<title>Autoinspecta: al tuo fianco prima di comprare un'auto usata</title>
 <meta name="description" content="Prima di comprare un'auto usata, fai controllare l'auto da un tecnico specializzato indipendente. Ispezione completa, diagnosi elettronica, valutazione onesta: ti aiutiamo a evitare problemi che potrebbero costarti migliaia di euro.">
 
 <!-- Banner cookie + Meta Pixel (caricato solo dopo il consenso) -->
@@ -976,6 +976,9 @@
     color:rgba(255,255,255,0.5);
     padding:72px max(24px, calc((100% - 1120px)/2)) 32px;
   }
+  /* Arrivo dai link del footer: la barra fissa in alto non deve coprire il titolo */
+  #percorso{scroll-margin-top:24px;}
+  #scelta-auto{scroll-margin-top:88px;}
   footer .container{max-width:none; margin:0; padding:0;}
   .footer-grid{
     display:grid;
@@ -1815,17 +1818,15 @@
         <div class="footer-logo"><img src="asset/logo-autoinspecta-dark.png" alt="Autoinspecta"></div>
         <p style="max-width:280px; color:rgba(255,255,255,0.4); font-size:14px; margin-top:8px;">Al tuo fianco, prima dell'acquisto di un'auto usata.</p>
         <div class="social-row">
-          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 8h2V4h-2c-2.2 0-4 1.8-4 4v2H9v4h2v8h4v-8h2.6l.4-4H15V8Z" fill="#fff"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.4 1-2.5 2.5-2.5S16 11.1 16 12.5V17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+          <a href="https://www.facebook.com/auto.inspecta" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 8h2V4h-2c-2.2 0-4 1.8-4 4v2H9v4h2v8h4v-8h2.6l.4-4H15V8Z" fill="#fff"/></svg></a>
+          <a href="https://www.instagram.com/auto.inspecta/" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/></svg></a>
         </div>
       </div>
       <div>
         <h4>Servizi</h4>
         <ul>
-          <li><a href="#ispezione">Ispezione pre-acquisto</a></li>
-          <li><a href="#ispezione">Diagnosi elettronica</a></li>
-          <li><a href="#ispezione">Verifica storico</a></li>
+          <li><a href="#percorso">Ispezione pre-acquisto (<span data-prezzo>149&nbsp;€</span>, include diagnosi elettronica)</a></li>
+          <li><a href="#scelta-auto">Consulenza pre-acquisto</a></li>
         </ul>
       </div>
       <div>
@@ -1848,7 +1849,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Autoinspecta — Tutti i diritti riservati.</span>
+      <span>© 2026 Autoinspecta. Tutti i diritti riservati.</span>
     </div>
   </div>
 </footer>
@@ -2654,7 +2655,7 @@
   var faqData = [
     {
       q: "Dove operiamo?",
-      a: "Principalmente in Veneto — Padova, Treviso, Venezia, Verona, Vicenza. Per auto fuori dal Veneto possiamo trovare una soluzione: indicaci il comune nel form."
+      a: "Principalmente in Veneto: Padova, Treviso, Venezia, Verona e Vicenza. Per auto fuori dal Veneto possiamo trovare una soluzione: indicaci il comune nel form."
     },
     {
       q: "Cosa succede dopo che compilo il form?",
@@ -2694,7 +2695,7 @@
     },
     {
       q: "Posso richiederlo per un'auto venduta da un concessionario?",
-      a: "Sì. Il controllo è identico. In concessionaria spesso ci si fida troppo del nome — è lì che le sorprese costano di più."
+      a: "Sì. Il controllo è identico. In concessionaria spesso ci si fida troppo del nome, ed è lì che le sorprese costano di più."
     },
     {
       q: "Devo essere presente?",
