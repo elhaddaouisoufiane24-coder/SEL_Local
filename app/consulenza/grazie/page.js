@@ -1,6 +1,7 @@
 import { adminClient } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe';
 import { settleConsulenzaSession } from '@/lib/consulenze';
+import Icon from '@/app/Icon';
 import { euro, CONSENSO_RECESSO } from '@/lib/format';
 import { CONSULENZA_PROSSIMI_PASSI } from '@/lib/email';
 import { retryConsulenzaPayment } from './actions';
@@ -24,7 +25,7 @@ function Message({ icon, title, children }) {
   return (
     <Shell>
       <div className="card hero-card">
-        <div className="icon">{icon}</div>
+        <div className="icon"><Icon name={icon} /></div>
         <h1>{title}</h1>
         {children}
       </div>
@@ -46,10 +47,10 @@ export default async function ConsulenzaGrazie({ searchParams }) {
       console.error('consulenza: sessione Stripe non trovata', err);
     }
     if (!session || session.metadata?.tipo !== 'consulenza') {
-      return <Message icon="🔗" title="Link non valido"><p className="muted">Non troviamo questo pagamento. Se hai pagato, controlla la tua email o scrivici.</p></Message>;
+      return <Message icon="link" title="Link non valido"><p className="muted">Non troviamo questo pagamento. Se hai pagato, controlla la tua email o scrivici.</p></Message>;
     }
     if (session.payment_status !== 'paid') {
-      return <Message icon="⏳" title="Pagamento in elaborazione"><p className="muted">Stiamo aspettando la conferma da Stripe. Riceverai un'email appena il pagamento sarà completato.</p></Message>;
+      return <Message icon="clock" title="Pagamento in elaborazione"><p className="muted">Stiamo aspettando la conferma da Stripe. Riceverai un'email appena il pagamento sarà completato.</p></Message>;
     }
     try {
       await settleConsulenzaSession(session);
@@ -58,7 +59,7 @@ export default async function ConsulenzaGrazie({ searchParams }) {
     }
     const value = session.amount_total / 100;
     return (
-      <Message icon="🎉" title="Pagamento ricevuto, grazie!">
+      <Message icon="check" title="Pagamento ricevuto, grazie!">
         <p>Hai pagato <strong>{euro(value)}</strong> per la consulenza sulla scelta dell'auto.</p>
         <p className="muted">{CONSULENZA_PROSSIMI_PASSI} Ti abbiamo inviato un'email di conferma con il riepilogo.</p>
         <a className="btn" href="/">Torna al sito</a>
@@ -73,7 +74,7 @@ export default async function ConsulenzaGrazie({ searchParams }) {
     const { data: c } = await adminClient().from('consulenze').select('id, nome, prezzo, stato').eq('id', id).maybeSingle();
     if (c?.stato === 'in_attesa_pagamento') {
       return (
-        <Message icon="💳" title="Pagamento non completato">
+        <Message icon="card" title="Pagamento non completato">
           <p className="muted">Ciao {c.nome}, la tua richiesta è salvata ma il pagamento non è andato a buon fine. Puoi riprovare quando vuoi.</p>
           {sp?.errore && <div className="flash err">Si è verificato un errore. Riprova tra un momento.</div>}
           <form action={retryConsulenzaPayment}>
@@ -90,9 +91,9 @@ export default async function ConsulenzaGrazie({ searchParams }) {
       );
     }
     if (c && ['pagato', 'completato'].includes(c.stato)) {
-      return <Message icon="✅" title="Pagamento già ricevuto"><p className="muted">{CONSULENZA_PROSSIMI_PASSI}</p></Message>;
+      return <Message icon="check" title="Pagamento già ricevuto"><p className="muted">{CONSULENZA_PROSSIMI_PASSI}</p></Message>;
     }
   }
 
-  return <Message icon="ℹ️" title="Nessun pagamento da mostrare"><p className="muted">Se hai appena pagato, controlla la tua email. Per qualsiasi dubbio scrivici.</p><a className="btn" href="/">Torna al sito</a></Message>;
+  return <Message icon="info" title="Nessun pagamento da mostrare"><p className="muted">Se hai appena pagato, controlla la tua email. Per qualsiasi dubbio scrivici.</p><a className="btn" href="/">Torna al sito</a></Message>;
 }

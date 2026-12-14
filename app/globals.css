@@ -39,7 +39,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent); outline
 
 /* Layout pagine */
 .wrap{max-width:760px; margin:0 auto; padding:16px;}
-.card{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:14px; box-shadow:var(--shadow);}
+.card{background:#fff; border-radius:24px; padding:24px; margin-bottom:16px;}
 .topbar{background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10;}
 .topbar-in{max-width:760px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
 .topbar img{height:30px; width:auto; display:block;}
@@ -81,8 +81,8 @@ dl.kv dt{color:var(--text-muted); font-size:14px;} dl.kv dd{margin:0; font-weigh
 
 /* Prenota */
 .hero-card{text-align:center;}
-.hero-card .icon{width:56px; height:56px; border-radius:50%; background:var(--accent-light); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:26px;}
-.cal-frame{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:6px; min-height:560px; overflow:hidden;}
+.hero-card .icon{display:flex; justify-content:center; margin:8px 0 16px; color:var(--accent);}
+.cal-frame{background:#fff; border-radius:24px; padding:6px; min-height:560px; overflow:hidden;}
 .consent{margin:12px 0; text-align:left;}
 .consent label{display:flex; gap:10px; align-items:flex-start; font-size:14px; line-height:1.5; cursor:pointer;}
 .consent input{flex:0 0 20px; width:20px; height:20px; margin:2px 0 0; accent-color:var(--accent);}

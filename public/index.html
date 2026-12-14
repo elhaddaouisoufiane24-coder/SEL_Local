@@ -91,34 +91,14 @@
     margin-bottom:12px;
   }
   .hero .eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:var(--accent-light);
+    display:block;
     color:var(--accent);
-    border:1px solid rgba(37,99,235,0.15);
-    border-radius:var(--radius-full);
-    padding:6px 14px;
-    font-size:13px;
-    font-weight:500;
+    font-size:15px;
+    font-weight:600;
     letter-spacing:0;
     text-transform:none;
-    margin-bottom:24px;
+    margin-bottom:20px;
   }
-  .hero .eyebrow::before{
-    content:'';
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:var(--accent);
-    flex-shrink:0;
-    animation:pulse-dot 2s infinite;
-  }
-  @keyframes pulse-dot{
-    0%,100%{opacity:1; transform:scale(1);}
-    50%{opacity:0.5; transform:scale(0.8);}
-  }
-
   h1,h2,h3{
     margin:0 0 16px 0;
     line-height:1.15;
@@ -153,9 +133,8 @@
   .btn-primary{
     background:var(--accent);
     color:#fff;
-    box-shadow:0 0 0 0 rgba(37,99,235,0.4);
   }
-  .btn-primary:hover{background:var(--accent-hover); box-shadow:0 8px 24px rgba(37,99,235,0.3); transform:translateY(-1px);}
+  .btn-primary:hover{background:var(--accent-hover);}
   .btn-outline{
     background:transparent;
     color:var(--text);
@@ -165,9 +144,8 @@
   .btn-white{
     background:#fff;
     color:var(--text);
-    box-shadow:0 12px 24px rgba(0,0,0,0.15);
   }
-  .btn-white:hover{background:var(--bg-subtle); transform:translateY(-1px);}
+  .btn-white:hover{background:var(--bg-subtle);}
   .btn-block{width:100%;}
 
   /* CTA navbar: variante compatta */
@@ -177,7 +155,6 @@
     font-weight:500;
     gap:8px;
   }
-  .nav-cta .btn-primary:hover{transform:scale(1.02);}
   .nav-cta .btn-primary svg{flex-shrink:0;}
 
   @media(max-width:480px){
@@ -196,7 +173,6 @@
   .process-step:nth-child(4){transition-delay:.24s;}
   @media (prefers-reduced-motion: reduce){
     .reveal, .reveal.visible{opacity:1; transform:none; transition:none;}
-    .hero .eyebrow::before{animation:none;}
   }
 
   /* Card: ingresso con fade (.6s) e hover discreto (.25s), senza ritardi che sporcherebbero l'hover */
@@ -210,7 +186,7 @@
     top:0; left:0;
     height:2px;
     width:0%;
-    background:linear-gradient(90deg, var(--accent), #60a5fa);
+    background:var(--accent);
     z-index:9999;
     transition:width .1s linear;
   }
@@ -336,26 +312,6 @@
     padding:128px 0 64px;
     overflow:hidden;
   }
-  .hero::before, .hero::after{
-    content:'';
-    position:absolute;
-    border-radius:50%;
-    filter:blur(60px);
-    z-index:0;
-  }
-  .hero::before{
-    width:420px; height:420px;
-    top:-160px; left:50%;
-    transform:translateX(-60%);
-    background:rgba(37,99,235,0.10);
-    box-shadow:0 40px 80px rgba(37,99,235,0.08);
-  }
-  .hero::after{
-    width:320px; height:320px;
-    top:60px; right:8%;
-    background:rgba(37,99,235,0.06);
-    box-shadow:0 30px 60px rgba(0,0,0,0.04);
-  }
   .hero-inner{
     position:relative;
     z-index:1;
@@ -427,7 +383,7 @@
   .path-primary{
     position:relative;
     background:#fff;
-    border:1px solid var(--hairline);
+    border:none;
     border-radius:24px;
     box-shadow:none;
     padding:40px;
@@ -482,17 +438,11 @@
   .price-new{font-size:28px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);}
   .price-note{font-size:13px; color:var(--text-muted); width:100%;}
   .price-launch-badge{
-    display:inline-flex;
-    align-items:center;
-    background:var(--bg-subtle);
-    color:var(--ink);
-    font-size:12px;
+    display:block;
+    color:var(--accent);
+    font-size:13px;
     font-weight:600;
-    letter-spacing:0.01em;
-    padding:5px 12px;
-    border-radius:var(--radius-full);
-    width:fit-content;
-    margin-bottom:10px;
+    margin-bottom:6px;
   }
   @media(max-width:640px){
     .path-primary{padding:28px 22px;}
@@ -507,8 +457,8 @@
     text-align:center;
     gap:16px;
     background:#fff;
-    border:1px solid var(--hairline);
-    border-radius:20px;
+    border:none;
+    border-radius:24px;
     padding:28px 32px;
     margin-top:20px;
   }
@@ -519,26 +469,35 @@
   .testimonials-section{
     background:var(--bg);
   }
-  .testimonial-row{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:16px;
-    margin-top:32px;
-  }
-  @media(max-width:900px){ .testimonial-row{grid-template-columns:repeat(2,1fr);} }
-  @media(max-width:640px){ .testimonial-row{grid-template-columns:1fr;} }
+  .rev-carousel{max-width:720px; margin:32px auto 0;}
+  .rev-track{display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch; border-radius:24px;}
+  .rev-track::-webkit-scrollbar{display:none;}
   .testimonial-card{
+    flex:0 0 100%;
+    min-width:0;
+    scroll-snap-align:start;
     background:var(--bg-subtle);
-    border:none;
-    border-radius:20px;
-    padding:32px;
+    border-radius:24px;
+    padding:48px 56px;
     display:flex;
     flex-direction:column;
-    gap:16px;
+    justify-content:center;
+    gap:20px;
+    text-align:center;
   }
-  .testimonial-card:hover{transform:scale(1.02);}
-  .testimonial-card p{font-size:15px; line-height:1.65; font-style:normal; color:var(--ink); margin:0;}
-  .testimonial-author{font-size:13px; font-weight:500; color:var(--ink-muted); margin-top:auto;}
+  .testimonial-card p{font-size:19px; line-height:1.6; color:var(--ink); margin:0;}
+  .testimonial-author{font-size:14px; font-weight:500; color:var(--ink-muted);}
+  .rev-controls{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:20px;}
+  .rev-arrow{width:44px; height:44px; padding:0; border-radius:50%; background:var(--bg-subtle); color:var(--ink); display:inline-flex; align-items:center; justify-content:center;}
+  .rev-arrow:hover{background:#e8e8ed;}
+  .rev-dots{display:flex;}
+  .rev-dot{width:28px; height:28px; padding:0; background:none; display:inline-flex; align-items:center; justify-content:center;}
+  .rev-dot::before{content:''; width:8px; height:8px; border-radius:50%; background:#d2d2d7; transition:background .25s var(--transition);}
+  .rev-dot[aria-current="true"]::before{background:var(--ink);}
+  @media(max-width:640px){
+    .testimonial-card{padding:32px 24px;}
+    .testimonial-card p{font-size:16px;}
+  }
 
   /* WhatsApp floating button */
   .whatsapp-widget{
@@ -660,7 +619,6 @@
   }
   @media(max-width:900px){ .benefit-grid{grid-template-columns:repeat(2,1fr);} }
   @media(max-width:560px){ .benefit-grid{grid-template-columns:1fr;} }
-  .benefit-item:hover{transform:scale(1.02);}
   .benefit-item{
     display:flex;
     flex-direction:column;
@@ -668,7 +626,7 @@
     gap:16px;
     background:var(--bg-subtle);
     border:none;
-    border-radius:20px;
+    border-radius:24px;
     padding:28px;
     text-align:left;
     min-width:0;
@@ -903,7 +861,6 @@
     margin-top:26px;
   }
   .form-nav .btn{width:100%; border-radius:var(--radius-sm); padding:14px; font-size:16px; font-weight:600;}
-  .form-nav .btn-primary:hover{transform:translateY(-1px); box-shadow:none;}
   .form-nav .btn-outline{background:transparent; border:1px solid transparent; color:var(--text-muted);}
   .form-nav .btn-outline:hover{background:transparent; color:var(--text);}
   .form-microcopy{
@@ -1050,8 +1007,8 @@
     gap:16px;
     padding:18px 22px;
     background:#fff;
-    border:1px solid var(--hairline);
-    border-radius:18px;
+    border:none;
+    border-radius:20px;
     font-size:16px;
     font-weight:600;
     letter-spacing:-0.01em;
@@ -1069,7 +1026,7 @@
     border-radius:var(--radius-lg);
     object-fit:cover;
     object-position:center 40%;
-    box-shadow:var(--shadow-md);
+    box-shadow:none;
   }
   @media(max-width:480px){
     .about-photo{aspect-ratio:1/1; object-position:center 32%;}
@@ -1107,11 +1064,10 @@
   @media(max-width:560px){ .services-grid{grid-template-columns:1fr;} }
   .service-card{
     background:#fff;
-    border:1px solid var(--hairline);
-    border-radius:20px;
+    border:none;
+    border-radius:24px;
     padding:32px;
   }
-  .service-card:hover{transform:scale(1.02); border-color:rgba(0,0,0,0.12);}
   .service-card .icon-circle{margin-bottom:20px;}
   .service-card h3{margin:0 0 8px 0; font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--ink);}
   .service-card p{font-size:15px; line-height:1.55; margin:0; color:var(--ink-muted);}
@@ -1140,19 +1096,19 @@
   .cost-sub{font-size:18px; line-height:1.5; color:var(--ink-muted); max-width:560px; margin:0 auto; text-wrap:balance;}
 
   .vs-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .vs-card{border-radius:24px; padding:32px; border:2px solid transparent;}
+  .vs-card{border-radius:24px; padding:32px;}
   .vs-card h3{margin:0 0 12px 0; font-size:22px; font-weight:600; letter-spacing:-0.02em;}
   .vs-card li{display:flex; align-items:flex-start; gap:12px; padding:14px 0; font-size:16px; line-height:1.45;}
   .vs-card li + li{border-top:1px solid var(--hairline);}
   .vs-card li svg{flex:0 0 20px; margin-top:1px;}
   .vs-no{background:var(--bg-subtle); color:var(--ink-muted);}
   .vs-no li svg{color:#d0605a;}
-  .vs-yes{background:#fff; color:var(--ink); border-color:var(--accent); box-shadow:var(--shadow-md);}
+  .vs-yes{background:var(--accent-light); color:var(--ink);}
   .vs-yes h3, .vs-yes li svg{color:var(--accent);}
 
   .casi-title{margin:56px 0 20px 0; text-align:center; font-size:22px; font-weight:600; letter-spacing:-0.02em; color:var(--ink);}
   .casi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-  .caso{display:flex; flex-direction:column; gap:10px; padding:24px; border:1px solid var(--hairline); border-radius:20px;}
+  .caso{display:flex; flex-direction:column; gap:10px; padding:28px; background:var(--bg-subtle); border-radius:24px;}
   .caso h4{margin:0; font-size:17px; font-weight:600; letter-spacing:-0.01em; line-height:1.3; color:var(--ink);}
   .caso p{margin:0; font-size:15px; line-height:1.55; color:var(--ink-muted);}
   .caso .caso-esito{margin-top:auto; padding-top:12px; border-top:1px solid var(--hairline); color:var(--ink);}
@@ -1180,15 +1136,6 @@
     text-align:center;
     position:relative;
     overflow:hidden;
-  }
-  .cta-mid::before{
-    content:'';
-    position:absolute;
-    width:400px; height:400px;
-    background:radial-gradient(circle, rgba(37,99,235,0.3), transparent 70%);
-    top:-100px; left:50%;
-    transform:translateX(-50%);
-    pointer-events:none;
   }
   .cta-mid .container{max-width:none; margin:0; padding:0; position:relative; z-index:1;}
   .cta-mid .center{max-width:680px;}
@@ -1242,7 +1189,7 @@
   .cz-close:hover{background:#e5e7eb;}
   .cz-dialog h3{font-size:24px; line-height:1.25; margin:0 0 8px; padding-right:36px;}
   .cz-intro{font-size:15px; color:var(--text-muted); margin:0 0 6px;}
-  .cz-price{display:inline-block; font-weight:700; color:var(--accent); background:var(--accent-light); border-radius:var(--radius-full); padding:4px 12px; font-size:14px; margin:0 0 22px;}
+  .cz-price{display:block; font-weight:600; color:var(--accent); font-size:15px; margin:0 0 22px;}
   .cz-dialog fieldset{border:none; margin:0 0 20px; padding:0; min-width:0;}
   .cz-dialog legend{font-size:13px; font-weight:600; color:var(--text); margin-bottom:8px; padding:0;}
   .cz-options{display:flex; flex-wrap:wrap; gap:8px;}
@@ -1276,7 +1223,7 @@
 
 <header>
   <div class="nav">
-    <div class="logo"><img src="asset/logo-autoinspecta-transparent.png" alt="Autoinspecta"></div>
+    <a class="logo" href="#top" aria-label="AutoInspecta, torna all'inizio"><img src="asset/logo-autoinspecta-transparent.png" alt="Autoinspecta"></a>
     <div class="nav-right">
       <nav class="nav-links">
         <a href="#percorso">Servizi</a>
@@ -1312,15 +1259,15 @@
       </div>
       <div class="hero-trust">
         <div class="trust-badge reveal">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
           Nessun interesse nella vendita
         </div>
         <div class="trust-badge reveal">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           Controlli approfonditi
         </div>
         <div class="trust-badge reveal">
-          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
           Un parere sincero
         </div>
       </div>
@@ -1357,7 +1304,7 @@
     <div class="how-grid">
       <div class="process-card reveal">
         <div class="process-head">
-          <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+          <svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
           <h3>Ispezione completa</h3>
         </div>
         <div class="process-steps">
@@ -1417,7 +1364,7 @@
     <div class="path-primary reveal">
       <div class="path-primary-inner">
         <div class="path-primary-icon">
-          <svg class="ico" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+          <svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
         </div>
         <div class="path-primary-content">
           <h3>Hai già trovato l'auto che vuoi comprare?</h3>
@@ -1463,21 +1410,21 @@
       <div class="vs-card vs-no reveal">
         <h3>Senza AutoInspecta</h3>
         <ul>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Ti fidi dell'annuncio e del venditore</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Guardi l'auto senza sapere dove guardare</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Nessuna diagnosi elettronica</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>I difetti nascosti li scopri dopo l'acquisto</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Paghi il prezzo pieno</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Ti fidi dell'annuncio e del venditore</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Guardi l'auto senza sapere dove guardare</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Nessuna diagnosi elettronica</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>I difetti nascosti li scopri dopo l'acquisto</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>Paghi il prezzo pieno</span></li>
         </ul>
       </div>
       <div class="vs-card vs-yes reveal">
         <h3>Con AutoInspecta</h3>
         <ul>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Un tecnico specializzato controlla l'auto di persona</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>101 punti di controllo, dalla carrozzeria alla prova su strada</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Diagnosi elettronica inclusa</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Report con esito dei controlli, resoconto finale e indicazioni</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Usi i difetti trovati per trattare il prezzo, oppure ti diciamo se non conviene</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Un tecnico specializzato controlla l'auto di persona</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>101 punti di controllo, dalla carrozzeria alla prova su strada</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Diagnosi elettronica inclusa</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Report con esito dei controlli, resoconto finale e indicazioni</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Usi i difetti trovati per trattare il prezzo, oppure ti diciamo se non conviene</span></li>
         </ul>
       </div>
     </div>
@@ -1742,15 +1689,15 @@
         <p>Il nostro approccio si basa su 3 pilastri:</p>
         <ul class="pillars">
           <li>
-            <span class="icon-circle"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="icon-circle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
             Controlli tecnici approfonditi
           </li>
           <li>
-            <span class="icon-circle"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="icon-circle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
             Trasparenza nella valutazione
           </li>
           <li>
-            <span class="icon-circle"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="icon-circle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></svg></span>
             Supporto nella decisione e nella trattativa
           </li>
         </ul>
@@ -1770,18 +1717,25 @@
 <section class="testimonials-section" id="recensioni">
   <div class="container">
     <span class="eyebrow center" style="display:block; text-align:center;">Cosa dicono i clienti</span>
-    <div class="testimonial-row">
-      <div class="testimonial-card reveal">
+    <div class="rev-carousel reveal" id="revCarousel" role="region" aria-roledescription="carosello" aria-label="Recensioni dei clienti">
+    <div class="rev-track" id="revTrack">
+      <div class="testimonial-card">
         <p>"Sono andato a vedere una Cupra Formentor insieme a AutoInspecta. Durante il controllo è stato trovato un problema al sistema SOS, che richiedeva la sostituzione dell'antenna (circa 500€). Sono state notate anche una gomma diversa dalle altre e una bocchetta dell'aria posteriore rotta. Tutte cose che personalmente non avrei notato. Alla fine abbiamo utilizzato questi difetti per trattare il prezzo con il venditore. Esperienza molto positiva, lo consiglio."</p>
         <span class="testimonial-author">Giulio B. · Cupra Formentor</span>
       </div>
-      <div class="testimonial-card reveal">
+      <div class="testimonial-card">
         <p>"Cercavo una Passat per la famiglia e avevo trovato parecchi annunci, ma non essendo esperto di auto avevo sempre paura di prendere una fregatura. Mi sono affidato ad AutoInspecta e dopo averne controllate 2 o 3 insieme abbiamo trovato quella giusta. Ormai ho percorso 100.000 km da quando l'ho acquistata e sono ancora convinto di aver fatto la scelta giusta. Servizio che rifarei sicuramente."</p>
         <span class="testimonial-author">Ayoub Z. · Volkswagen Passat</span>
       </div>
-      <div class="testimonial-card reveal">
+      <div class="testimonial-card">
         <p>"Ho contattato AutoInspecta per controllare un'auto che volevo acquistare. Durante l'ispezione è stata individuata una crepa nel faro anteriore. Non pensavo minimamente che un faro potesse costare così tanto, soprattutto perché era un Full LED Matrix. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore e alla fine ho concluso l'acquisto. Molto utile avere qualcuno competente al proprio fianco prima di spendere certe cifre."</p>
         <span class="testimonial-author">Victor L. · BMW 320d</span>
+      </div>
+    </div>
+      <div class="rev-controls">
+        <button type="button" class="rev-arrow" id="revPrev" aria-label="Recensione precedente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="rev-dots" id="revDots"></div>
+        <button type="button" class="rev-arrow" id="revNext" aria-label="Recensione successiva"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </div>
@@ -1815,11 +1769,11 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-logo"><img src="asset/logo-autoinspecta-dark.png" alt="Autoinspecta"></div>
+        <div class="footer-logo"><a href="#top" aria-label="AutoInspecta, torna all'inizio"><img src="asset/logo-autoinspecta-dark.png" alt="Autoinspecta"></a></div>
         <p style="max-width:280px; color:rgba(255,255,255,0.4); font-size:14px; margin-top:8px;">Al tuo fianco, prima dell'acquisto di un'auto usata.</p>
         <div class="social-row">
-          <a href="https://www.facebook.com/auto.inspecta" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 8h2V4h-2c-2.2 0-4 1.8-4 4v2H9v4h2v8h4v-8h2.6l.4-4H15V8Z" fill="#fff"/></svg></a>
-          <a href="https://www.instagram.com/auto.inspecta/" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/></svg></a>
+          <a href="https://www.facebook.com/auto.inspecta" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.instagram.com/auto.inspecta/" target="_blank" rel="noopener noreferrer" aria-label="AutoInspecta su Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/></svg></a>
         </div>
       </div>
       <div>
@@ -1857,7 +1811,7 @@
 <!-- MODALE CONSULENZA SCELTA AUTO -->
 <div class="cz-overlay" id="czModal" hidden>
   <div class="cz-dialog" role="dialog" aria-modal="true" aria-labelledby="czTitle">
-    <button type="button" class="cz-close" id="czClose" aria-label="Chiudi">✕</button>
+    <button type="button" class="cz-close" id="czClose" aria-label="Chiudi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <h3 id="czTitle">Ti aiutiamo a scegliere l'auto giusta</h3>
     <p class="cz-intro">Rispondi a qualche domanda: ci serve per capire quale auto fa per te in base a come la userai.</p>
     <p class="cz-price">Consulenza: 29,99 €</p>
@@ -2034,8 +1988,72 @@
       reviewIndex = closest;
     }, { passive: true });
 
-    startReviewsAutoplay();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startReviewsAutoplay();
   }
+
+  // ---- "Cosa dicono i clienti": carosello (auto, frecce, pallini, swipe) ----
+  (function(){
+    var box = document.getElementById('revCarousel');
+    if(!box) return;
+    var track = document.getElementById('revTrack');
+    var dots = document.getElementById('revDots');
+    var slides = track.querySelectorAll('.testimonial-card');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var index = 0, timer = null, hover = false, focus = false, touching = false;
+    var inView = !('IntersectionObserver' in window);
+
+    function mark(){
+      Array.prototype.forEach.call(dots.children, function(d, i){ d.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+    }
+    function go(i){
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[index].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+      mark();
+    }
+    // Con animazioni ridotte non parte mai nessun timer
+    function schedule(ms){
+      clearTimeout(timer);
+      if(reduce) return;
+      timer = setTimeout(function(){
+        if(!hover && !focus && !touching && inView && !document.hidden) go(index + 1);
+        schedule(5500);
+      }, ms);
+    }
+
+    Array.prototype.forEach.call(slides, function(_, i){
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'rev-dot';
+      d.setAttribute('aria-label', 'Vai alla recensione ' + (i + 1));
+      d.addEventListener('click', function(){ go(i); schedule(8000); });
+      dots.appendChild(d);
+    });
+    mark();
+    document.getElementById('revPrev').addEventListener('click', function(){ go(index - 1); schedule(8000); });
+    document.getElementById('revNext').addEventListener('click', function(){ go(index + 1); schedule(8000); });
+
+    box.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') hover = true; });
+    box.addEventListener('pointerleave', function(e){ if(e.pointerType === 'mouse'){ hover = false; schedule(5500); } });
+    box.addEventListener('focusin', function(e){ focus = e.target.matches(':focus-visible'); });
+    box.addEventListener('focusout', function(){ focus = false; });
+    box.addEventListener('touchstart', function(){ touching = true; }, { passive: true });
+    function touchFine(){ touching = false; schedule(8000); }
+    box.addEventListener('touchend', touchFine, { passive: true });
+    box.addEventListener('touchcancel', touchFine, { passive: true });
+
+    // Dopo uno swipe i pallini seguono la recensione visibile
+    var settle = null;
+    track.addEventListener('scroll', function(){
+      clearTimeout(settle);
+      settle = setTimeout(function(){
+        index = Math.round(track.scrollLeft / (slides[0].offsetWidth + 16));
+        mark();
+      }, 120);
+    }, { passive: true });
+
+    if(!inView){
+      new IntersectionObserver(function(entries){ inView = entries[0].isIntersecting; if(inView) schedule(5500); }, { threshold: 0.4 }).observe(box);
+    } else schedule(5500);
+  })();
 
   // ---- Estende .reveal a H2 di sezione (senza toccare l'HTML sorgente) ----
   document.querySelectorAll('h2').forEach(function(el){ el.classList.add('reveal'); });
