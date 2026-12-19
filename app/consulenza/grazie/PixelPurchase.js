@@ -2,11 +2,11 @@
 
 import Script from 'next/script';
 
-// Banner cookie della landing + evento Purchase, inviato solo con il consenso marketing
+// Banner cookie della landing + evento Purchase, inviato solo con il consenso (marketing e/o statistiche)
 // e una volta sola per sessione di pagamento (un ricaricamento non lo ripete).
 export default function PixelPurchase({ sessionId, value }) {
   function onLoad() {
-    window.AIConsent?.onMarketing(() => {
+    window.AIConsent?.onAny(() => {
       const key = `ai_purchase_${sessionId}`;
       try {
         if (sessionStorage.getItem(key)) return;

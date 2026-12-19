@@ -1,15 +1,17 @@
-// AutoInspecta: banner cookie e Meta Pixel (Linee guida Garante, 10 giugno 2021).
-// Il Pixel viene caricato SOLO dopo il consenso "marketing". Nessun consenso = nessuno
-// script di Meta, nessun cookie _fbp/_fbc. La scelta resta in un cookie tecnico per 6 mesi.
+// AutoInspecta: banner cookie, Meta Pixel e Google Analytics 4 (Linee guida Garante, 10 giugno 2021).
+// Il Pixel viene caricato SOLO dopo il consenso "marketing", Google Analytics SOLO dopo il consenso
+// "statistiche". Nessun consenso = nessuno script di Meta o Google, nessun cookie _fbp/_fbc/_ga.
+// La scelta resta in un cookie tecnico per 6 mesi.
 // API: AIConsent.open() riapre le preferenze, AIConsent.track(evento, parametri) invia
-// un evento standard solo se il Pixel è attivo, AIConsent.onMarketing(fn) esegue fn quando
-// il Pixel si attiva.
+// un evento standard ai servizi attivi (Pixel e/o GA4), AIConsent.onMarketing(fn) esegue fn quando
+// il Pixel si attiva, AIConsent.onAny(fn) esegue fn quando si attiva almeno un servizio.
 (function(){
   "use strict";
 
   var PIXEL_ID = '926497990533064';
+  var GA_ID = 'G-KJG63QH0XE';
   var COOKIE = 'ai_consent';
-  var VERSION = 1;                       // da incrementare se cambiano le finalità: il banner ricompare
+  var VERSION = 2;                       // da incrementare se cambiano le finalità: il banner ricompare
   var MAX_AGE = 60 * 60 * 24 * 180;      // 6 mesi
 
   // ---- Scelta salvata ----
@@ -22,8 +24,8 @@
     } catch(e){ return null; }
   }
 
-  function saveChoice(marketing){
-    var c = { v: VERSION, marketing: !!marketing, ts: new Date().toISOString() };
+  function saveChoice(marketing, stats){
+    var c = { v: VERSION, marketing: !!marketing, stats: !!stats, ts: new Date().toISOString() };
     document.cookie = COOKIE + '=' + encodeURIComponent(JSON.stringify(c)) +
       '; Max-Age=' + MAX_AGE + '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     return c;
@@ -67,8 +69,50 @@
     });
   }
 
+  // ---- Google Analytics 4 ----
+  var gaLoaded = false;
+
+  function loadGA(){
+    if(gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  }
+
+  // Alla revoca: si cancellano i cookie di Google Analytics e si ricarica la pagina.
+  function removeGACookies(){
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for(var i = 0; i < parts.length - 1; i++) domains.push('; Domain=.' + parts.slice(i).join('.'));
+    var names = ['_ga', '_gid', '_gat'];
+    document.cookie.split('; ').forEach(function(kv){
+      var n = kv.split('=')[0];
+      if(n.indexOf('_ga_') === 0 && names.indexOf(n) < 0) names.push(n);
+    });
+    names.forEach(function(name){
+      domains.forEach(function(d){ document.cookie = name + '=; Max-Age=0; Path=/' + d; });
+    });
+  }
+
+  var GA_EVENTS = { Lead: 'generate_lead', Contact: 'contact', InitiateCheckout: 'begin_checkout', Purchase: 'purchase' };
+
+  var onAnyQueue = [];
+  function onAny(fn){
+    if(pixelLoaded || gaLoaded) fn(); else onAnyQueue.push(fn);
+  }
+  function flushAny(){
+    if(pixelLoaded || gaLoaded) onAnyQueue.splice(0).forEach(function(fn){ fn(); });
+  }
+
   function track(event, params){
     if(pixelLoaded && typeof window.fbq === 'function') window.fbq('track', event, params || {});
+    if(gaLoaded && typeof window.gtag === 'function' && GA_EVENTS[event]) window.gtag('event', GA_EVENTS[event], params || {});
   }
 
   // ---- Banner ----
@@ -95,7 +139,7 @@
     '.ck-row input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#2563eb;}' +
     '@media(max-width:480px){.ck-banner{left:8px;right:8px;bottom:8px;padding:18px 16px 12px;}}';
 
-  var root, prefsBox, marketingBox, saveBtn, customBtn;
+  var root, prefsBox, marketingBox, statsBox, saveBtn, customBtn;
 
   function build(){
     var style = document.createElement('style');
@@ -111,13 +155,15 @@
     root.innerHTML =
       '<button type="button" class="ck-close" data-ck="reject" aria-label="Chiudi e rifiuta i cookie non necessari">✕</button>' +
       '<p class="ck-title" id="ckTitle">Cookie su questo sito</p>' +
-      '<p class="ck-text" id="ckText">Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso usiamo anche il ' +
-        'Meta Pixel per misurare l\'efficacia delle nostre pubblicità su Facebook e Instagram. ' +
+      '<p class="ck-text" id="ckText">Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso usiamo anche Google Analytics, per capire in forma aggregata come viene usato il sito, ' +
+        'e il Meta Pixel, per misurare l\'efficacia delle nostre pubblicità su Facebook e Instagram. ' +
         'Chiudendo con la ✕ rifiuti i cookie non necessari. Puoi cambiare idea in qualsiasi momento dal link ' +
         '"Preferenze cookie" in fondo alla pagina. <a href="/cookie-policy.html">Cookie Policy</a></p>' +
       '<div class="ck-prefs" id="ckPrefs" hidden>' +
         '<label class="ck-row"><span><strong>Tecnici</strong><span>Necessari al funzionamento e a ricordare la tua scelta. Sempre attivi.</span></span>' +
           '<input type="checkbox" checked disabled></label>' +
+        '<label class="ck-row" for="ckStats"><span><strong>Statistiche (Google Analytics)</strong><span>Ci dicono, in forma aggregata, quante persone visitano il sito e quali pagine guardano.</span></span>' +
+          '<input type="checkbox" id="ckStats"></label>' +
         '<label class="ck-row" for="ckMarketing"><span><strong>Marketing (Meta Pixel)</strong><span>Misurano visite e richieste arrivate dalle inserzioni Meta.</span></span>' +
           '<input type="checkbox" id="ckMarketing"></label>' +
       '</div>' +
@@ -131,6 +177,7 @@
 
     prefsBox = root.querySelector('#ckPrefs');
     marketingBox = root.querySelector('#ckMarketing');
+    statsBox = root.querySelector('#ckStats');
     saveBtn = root.querySelector('[data-ck="save"]');
     customBtn = root.querySelector('[data-ck="custom"]');
 
@@ -138,9 +185,9 @@
       var btn = e.target.closest('[data-ck]');
       if(!btn) return;
       var action = btn.getAttribute('data-ck');
-      if(action === 'accept') decide(true);
-      else if(action === 'reject') decide(false);
-      else if(action === 'save') decide(marketingBox.checked);
+      if(action === 'accept') decide(true, true);
+      else if(action === 'reject') decide(false, false);
+      else if(action === 'save') decide(marketingBox.checked, statsBox.checked);
       else if(action === 'custom') showPrefs();
     });
   }
@@ -155,17 +202,25 @@
     if(!root) build();
     var c = readChoice();
     marketingBox.checked = !!(c && c.marketing);
+    statsBox.checked = !!(c && c.stats);
     if(c) showPrefs();
     root.hidden = false;
     root.querySelector('.ck-btn').focus();
   }
 
-  function decide(marketing){
-    var wasOn = pixelLoaded;
-    saveChoice(marketing);
+  function decide(marketing, stats){
+    var revoke = (pixelLoaded && !marketing) || (gaLoaded && !stats);
+    saveChoice(marketing, stats);
     root.hidden = true;
+    if(revoke){
+      if(!marketing) removeMetaCookies();
+      if(!stats) removeGACookies();
+      location.reload();
+      return;
+    }
     if(marketing) loadPixel();
-    else if(wasOn){ removeMetaCookies(); location.reload(); }
+    if(stats) loadGA();
+    flushAny();
   }
 
   // ---- Avvio ----
@@ -188,10 +243,12 @@
 
     var c = readChoice();
     if(c && c.marketing) loadPixel();
-    else if(!c) open();
+    if(c && c.stats) loadGA();
+    flushAny();
+    if(!c) open();
   }
 
-  window.AIConsent = { open: open, track: track, onMarketing: onMarketing, hasMarketing: function(){ var c = readChoice(); return !!(c && c.marketing); } };
+  window.AIConsent = { open: open, track: track, onMarketing: onMarketing, onAny: onAny, hasMarketing: function(){ var c = readChoice(); return !!(c && c.marketing); } };
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
