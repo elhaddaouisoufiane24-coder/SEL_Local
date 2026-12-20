@@ -42,7 +42,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent); outline
 .card{background:#fff; border-radius:24px; padding:24px; margin-bottom:16px;}
 .topbar{background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10;}
 .topbar-in{max-width:760px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
-.topbar img{height:30px; width:auto; display:block;}
+.topbar img{height:13px; width:auto; display:block;}
 
 /* Badge */
 .badge{display:inline-block; padding:3px 10px; border-radius:var(--radius-full); font-size:12px; font-weight:700; white-space:nowrap;}
