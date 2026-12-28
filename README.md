@@ -45,6 +45,7 @@ Tutte in `.env.example` (mai nel codice). Su Vercel: *Project → Settings → E
 | `RESEND_API_KEY`, `EMAIL_FROM` | Resend; mittente su dominio verificato |
 | `ADMIN_NOTIFY_EMAIL` | dove ricevi le notifiche |
 | `IP_HASH_SALT` | stringa casuale lunga (si salva solo l'hash dell'IP) |
+| `CRON_SECRET` | stringa casuale lunga: protegge `/api/keep-alive`, il ping giornaliero che evita la pausa di Supabase Free |
 
 ## Configurazione dei servizi
 
