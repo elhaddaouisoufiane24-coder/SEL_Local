@@ -349,14 +349,13 @@
 
   /* Social proof strip: carosello recensioni */
   .social-proof-strip{
-    padding:20px 0;
+    padding:20px 24px;
     background:var(--bg-subtle);
     border-bottom:1px solid var(--border);
   }
   .reviews-carousel{
-    max-width:700px;
+    max-width:652px;
     margin:0 auto;
-    padding:0 24px;
     overflow-x:auto;
     scroll-snap-type:x mandatory;
     overscroll-behavior-x:contain;
@@ -1293,6 +1292,10 @@
         <p>"Durante l'ispezione è stata individuata una crepa nel faro anteriore. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore."</p>
         <span class="review-chip-author"><strong>Victor L.</strong> · BMW 320d</span>
       </div>
+      <div class="review-chip">
+        <p>"Il tecnico ha trovato una perdita di colpi su un cilindro e ho acquistato l'auto con 2.000 euro in meno rispetto al prezzo concordato al telefono."</p>
+        <span class="review-chip-author"><strong>Leonardo B.</strong> · Volkswagen Golf 7 R</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1733,6 +1736,10 @@
         <p>"Ho contattato AutoInspecta per controllare un'auto che volevo acquistare. Durante l'ispezione è stata individuata una crepa nel faro anteriore. Non pensavo minimamente che un faro potesse costare così tanto, soprattutto perché era un Full LED Matrix. Grazie al controllo abbiamo potuto trattare il prezzo con il venditore e alla fine ho concluso l'acquisto. Molto utile avere qualcuno competente al proprio fianco prima di spendere certe cifre."</p>
         <span class="testimonial-author">Victor L. · BMW 320d</span>
       </div>
+      <div class="testimonial-card">
+        <p>"Ho scelto questo servizio in quanto volevo acquistare un'auto ma non ero molto sicuro che il venditore stesse dicendo tutta la verità sul veicolo in questione. Siamo andati a visionarlo e il tecnico di AutoInspecta ha effettivamente trovato un problema di perdita di colpi su un cilindro. Essendo un problema risolvibile con un migliaio di euro, il tecnico è riuscito a farmi acquistare l'auto con 2.000 euro in meno rispetto al prezzo che avevamo concordato al telefono con il venditore. Sono rimasto veramente colpito dalla professionalità e dalla precisione: a quel punto il costo del servizio era una sciocchezza rispetto al risparmio che ho avuto. Lo sceglierò ancora per i miei acquisti futuri."</p>
+        <span class="testimonial-author">Leonardo B. · Volkswagen Golf 7 R</span>
+      </div>
     </div>
       <div class="rev-controls">
         <button type="button" class="rev-arrow" id="revPrev" aria-label="Recensione precedente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -1965,7 +1972,7 @@
 
     function goToReview(i){
       reviewIndex = (i + reviewChips.length) % reviewChips.length;
-      reviewsCarousel.scrollTo({ left: reviewChips[reviewIndex].offsetLeft, behavior: 'smooth' });
+      reviewsCarousel.scrollTo({ left: reviewChips[reviewIndex].offsetLeft - reviewChips[0].offsetLeft, behavior: 'smooth' });
     }
     function startReviewsAutoplay(){
       clearInterval(reviewsAutoplay);
@@ -1984,7 +1991,7 @@
     reviewsCarousel.addEventListener('scroll', function(){
       var closest = 0, minDist = Infinity;
       reviewChips.forEach(function(chip, i){
-        var dist = Math.abs(chip.offsetLeft - reviewsCarousel.scrollLeft);
+        var dist = Math.abs(chip.offsetLeft - reviewChips[0].offsetLeft - reviewsCarousel.scrollLeft);
         if(dist < minDist){ minDist = dist; closest = i; }
       });
       reviewIndex = closest;
