@@ -41,7 +41,7 @@ export default async function ConsulenzaPage({ params, searchParams }) {
           <dt>Guida di più</dt><dd>{USO_LABEL[c.uso_prevalente]}</dd>
           <dt>Abita a</dt><dd>{c.comune_residenza}</dd>
           <dt>Blocchi traffico</dt><dd>{BLOCCHI_LABEL[c.blocchi_traffico]}</dd>
-          <dt>Auto preferite</dt><dd style={{ whiteSpace: 'pre-line' }}>{c.auto_preferite}</dd>
+          <dt>Auto preferite</dt><dd style={{ whiteSpace: 'pre-line' }}>{c.auto_preferite || '—'}</dd>
           <dt>Annunci</dt>
           <dd>
             {annunci.length
@@ -52,13 +52,12 @@ export default async function ConsulenzaPage({ params, searchParams }) {
       </div>
 
       <div className="card">
-        <h2>Contatti e pagamento</h2>
+        <h2>{c.pagato_at ? 'Contatti e pagamento' : 'Contatti'}</h2>
         <dl className="kv">
           <dt>Ricevuta</dt><dd>{formatDate(c.created_at)}</dd>
           <dt>Telefono</dt><dd>{c.telefono}</dd>
           <dt>Email</dt><dd>{c.email}</dd>
-          <dt>Prezzo</dt><dd>{euro(c.prezzo)}</dd>
-          <dt>Pagato il</dt><dd>{c.pagato_at ? formatDate(c.pagato_at) : 'Non pagato'}</dd>
+          {c.pagato_at && (<><dt>Prezzo</dt><dd>{euro(c.prezzo)}</dd><dt>Pagato il</dt><dd>{formatDate(c.pagato_at)}</dd></>)}
           {c.stripe_payment_intent_id && (<><dt>Stripe</dt><dd className="small">{c.stripe_payment_intent_id}</dd></>)}
           <dt>Privacy</dt><dd>{c.consenso_privacy ? `Accettata il ${formatDate(c.consenso_privacy_at)}` : 'Non registrata'}</dd>
         </dl>
@@ -76,7 +75,7 @@ export default async function ConsulenzaPage({ params, searchParams }) {
       <div className="card">
         <h2>Stato</h2>
         <div className="actions">
-          {c.stato === 'pagato' && (
+          {['in_attesa_pagamento', 'pagato'].includes(c.stato) && (
             <form action={setStatoConsulenza}><input type="hidden" name="id" value={c.id} /><input type="hidden" name="stato" value="completato" /><button className="btn btn-outline btn-block" type="submit">Segna completata</button></form>
           )}
           {!['annullato', 'rimborsato'].includes(c.stato) && (

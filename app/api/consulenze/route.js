@@ -3,7 +3,7 @@ import { adminClient } from '@/lib/supabase/admin';
 import { validateConsulenzaPayload } from '@/lib/validation';
 import { hashIp } from '@/lib/tokens';
 import { CONSULENZA_PREZZO } from '@/lib/format';
-import { startConsulenzaPayment } from '@/lib/consulenze';
+import { notifyNewConsulenza, confirmConsulenzaToCustomer } from '@/lib/email';
 
 export const runtime = 'nodejs';
 
@@ -14,7 +14,8 @@ function clientIp(request) {
   return (fwd ? fwd.split(',')[0].trim() : request.headers.get('x-real-ip')) || 'unknown';
 }
 
-// Salva la richiesta "in attesa di pagamento" e restituisce l'URL di Stripe Checkout.
+// Salva la richiesta e avvisa via email. Nessun pagamento: lo stato resta 'in_attesa_pagamento'
+// (in admin si legge "Nuova richiesta"), così non serve toccare il database.
 export async function POST(request) {
   let body;
   try {
@@ -23,7 +24,7 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Richiesta non valida.' }, { status: 400 });
   }
 
-  // Honeypot: un bot compila il campo nascosto. Niente salvataggio, niente checkout.
+  // Honeypot: un bot compila il campo nascosto. Niente salvataggio, niente email.
   if (typeof body?.sito_web === 'string' && body.sito_web.trim() !== '') {
     return NextResponse.json({ error: 'Richiesta non valida.' }, { status: 400 });
   }
@@ -66,11 +67,13 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Non siamo riusciti a registrare la richiesta. Riprova.' }, { status: 500 });
   }
 
-  try {
-    const url = await startConsulenzaPayment(consulenza);
-    return NextResponse.json({ ok: true, url });
-  } catch (err) {
-    console.error('consulenze: errore creazione checkout', err);
-    return NextResponse.json({ error: 'Non siamo riusciti ad avviare il pagamento. Riprova tra un momento.' }, { status: 502 });
+  // La richiesta è già salvata: un'email che fallisce non la invalida.
+  const esiti = await Promise.allSettled([
+    notifyNewConsulenza(consulenza),
+    confirmConsulenzaToCustomer(consulenza),
+  ]);
+  for (const e of esiti) {
+    if (e.status === 'rejected') console.error('consulenze: errore invio email', e.reason);
   }
+  return NextResponse.json({ ok: true });
 }

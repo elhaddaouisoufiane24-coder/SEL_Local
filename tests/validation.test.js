@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normalizePhone, isValidEmail, validateLeadPayload, validateConsulenzaPayload, parseLinkAnnunci, whatsappNumber,
 } from '../lib/validation.js';
+import { CONSULENZA_STATO_LABEL } from '../lib/format.js';
 
 test('normalizePhone: formati italiani validi', () => {
   assert.equal(normalizePhone('333 1234567'), '+393331234567');
@@ -81,7 +82,7 @@ test('whatsappNumber', () => {
 const consulenza = {
   nome: 'Mario', cognome: 'Rossi', email: 'Mario@Esempio.it', telefono: '333 1234567',
   percorrenza: '10_20k', uso_prevalente: 'misto', comune_residenza: ' Padova ', blocchi_traffico: 'non_so',
-  auto_preferite: 'Golf\nOctavia', link_annunci: '', consenso_privacy: true, consenso_recesso: true,
+  auto_preferite: 'Golf\nOctavia', link_annunci: '', consenso_privacy: true,
 };
 
 test('validateConsulenzaPayload: payload del modale', () => {
@@ -94,12 +95,11 @@ test('validateConsulenzaPayload: payload del modale', () => {
 });
 
 test('validateConsulenzaPayload: scelte fuori elenco e campi mancanti', () => {
-  const r = validateConsulenzaPayload({ ...consulenza, percorrenza: '50k', uso_prevalente: 'toString', blocchi_traffico: undefined, auto_preferite: ' ' });
+  const r = validateConsulenzaPayload({ ...consulenza, percorrenza: '50k', uso_prevalente: 'toString', blocchi_traffico: undefined });
   assert.equal(r.ok, false);
   assert.ok(r.errors.percorrenza);
   assert.ok(r.errors.uso_prevalente);
   assert.ok(r.errors.blocchi_traffico);
-  assert.ok(r.errors.auto_preferite);
 });
 
 test('validateConsulenzaPayload: consenso privacy obbligatorio', () => {
@@ -108,11 +108,22 @@ test('validateConsulenzaPayload: consenso privacy obbligatorio', () => {
   assert.ok(r.errors.consenso_privacy);
 });
 
-test('validateConsulenzaPayload: casella sul recesso obbligatoria e non salvata nel database', () => {
-  const r = validateConsulenzaPayload({ ...consulenza, consenso_recesso: false });
-  assert.equal(r.ok, false);
-  assert.ok(r.errors.consenso_recesso);
-  assert.equal('consenso_recesso' in validateConsulenzaPayload(consulenza).data, false);
+test('validateConsulenzaPayload: "Auto che ti piacciono" è opzionale', () => {
+  for (const auto_preferite of ['', '   ', undefined]) {
+    const r = validateConsulenzaPayload({ ...consulenza, auto_preferite });
+    assert.equal(r.ok, true);
+    assert.equal(r.data.auto_preferite, '');
+  }
+});
+
+test('validateConsulenzaPayload: nessuna casella sul recesso, non c\'è pagamento', () => {
+  const r = validateConsulenzaPayload(consulenza);
+  assert.equal(r.ok, true);
+  assert.equal('consenso_recesso' in r.data, false);
+});
+
+test('stato della richiesta non pagata: in admin si legge "Nuova richiesta"', () => {
+  assert.equal(CONSULENZA_STATO_LABEL.in_attesa_pagamento, 'Nuova richiesta');
 });
 
 test('parseLinkAnnunci: uno per riga, solo http(s), massimo 10', () => {

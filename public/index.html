@@ -1189,8 +1189,7 @@
   }
   .cz-close:hover{background:#e5e7eb;}
   .cz-dialog h3{font-size:24px; line-height:1.25; margin:0 0 8px; padding-right:36px;}
-  .cz-intro{font-size:15px; color:var(--text-muted); margin:0 0 6px;}
-  .cz-price{display:block; font-weight:600; color:var(--accent); font-size:15px; margin:0 0 22px;}
+  .cz-intro{font-size:15px; color:var(--text-muted); margin:0 0 22px;}
   .cz-dialog fieldset{border:none; margin:0 0 20px; padding:0; min-width:0;}
   .cz-dialog legend{font-size:13px; font-weight:600; color:var(--text); margin-bottom:8px; padding:0;}
   .cz-options{display:flex; flex-wrap:wrap; gap:8px;}
@@ -1395,10 +1394,10 @@
 
     <div class="path-secondary reveal" id="scelta-auto">
       <div class="path-secondary-text">
-        <h4>Non hai ancora trovato l'auto giusta?</h4>
-        <p>Se sei indeciso tra più modelli o non sai quale alimentazione fa per te, possiamo aiutarti a capire cosa cercare prima di decidere.</p>
+        <h4>Non hai ancora deciso che auto comprare?</h4>
+        <p>Compila il form lo stesso.</p>
       </div>
-      <a href="#scelta-auto" class="btn btn-outline" data-open-consulenza>Scopri come possiamo aiutarti</a>
+      <a href="#scelta-auto" class="btn btn-outline" data-open-consulenza>Compila il form</a>
     </div>
   </div>
 </section>
@@ -1822,8 +1821,7 @@
   <div class="cz-dialog" role="dialog" aria-modal="true" aria-labelledby="czTitle">
     <button type="button" class="cz-close" id="czClose" aria-label="Chiudi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     <h3 id="czTitle">Ti aiutiamo a scegliere l'auto giusta</h3>
-    <p class="cz-intro">Rispondi a qualche domanda: ci serve per capire quale auto fa per te in base a come la userai.</p>
-    <p class="cz-price">Consulenza: 29,99 €</p>
+    <p class="cz-intro" id="czIntro">Rispondi a qualche domanda: ci serve per capire quale auto fa per te in base a come la userai.</p>
 
     <form id="czForm" novalidate>
       <input type="text" name="sito_web" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1881,8 +1879,8 @@
       </fieldset>
 
       <div class="field">
-        <label for="czAuto">Auto che ti piacciono</label>
-        <textarea id="czAuto" name="auto_preferite" rows="3" maxlength="2000" placeholder="Es. Golf, Tiguan, Octavia station wagon..." required></textarea>
+        <label for="czAuto">Auto che ti piacciono <span class="optional-tag">(opzionale)</span></label>
+        <textarea id="czAuto" name="auto_preferite" rows="3" maxlength="2000" placeholder="Es. Golf, Tiguan, Octavia station wagon..."></textarea>
       </div>
       <div class="field">
         <label for="czLink">Link agli annunci che hai visto <span class="optional-tag">(opzionale)</span></label>
@@ -1896,20 +1894,17 @@
           <span>Ho letto l'<a href="/privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</span>
         </label>
       </div>
-      <div class="consent">
-        <label for="czRecesso">
-          <input type="checkbox" id="czRecesso" name="consenso_recesso" required>
-          <span>Chiedo che il servizio sia eseguito anche prima dei 14 giorni previsti per il recesso e so che, una volta completato, non potrò più recedere. Ho letto e accetto i <a href="/termini.html" target="_blank" rel="noopener">Termini e condizioni</a>.</span>
-        </label>
-      </div>
-
       <p class="field-error" id="czError" role="alert" hidden></p>
 
       <div class="form-nav">
-        <button type="submit" class="btn btn-primary" id="czSubmit">Continua al pagamento →</button>
+        <button type="submit" class="btn btn-primary" id="czSubmit">Invia la richiesta</button>
       </div>
-      <p class="form-microcopy">Pagamento sicuro con Stripe: verrai portato alla pagina di pagamento.</p>
     </form>
+
+    <div class="form-success" id="czSuccess" hidden role="status" tabindex="-1">
+      <div class="form-success-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
+      <p>Richiesta ricevuta. Ti ricontattiamo entro 24 ore.</p>
+    </div>
   </div>
 </div>
 
@@ -2563,7 +2558,16 @@
   var czForm = document.getElementById('czForm');
   var czError = document.getElementById('czError');
   var czSubmit = document.getElementById('czSubmit');
+  var czIntro = document.getElementById('czIntro');
+  var czSuccess = document.getElementById('czSuccess');
   var czOpener = null;
+
+  // Dopo un invio riuscito il modale mostra la conferma; alla riapertura torna il form vuoto
+  function czShowSuccess(done){
+    czForm.hidden = done;
+    czIntro.hidden = done;
+    czSuccess.hidden = !done;
+  }
 
   function czFocusables(){
     return Array.prototype.filter.call(
@@ -2573,6 +2577,12 @@
   }
   function openConsulenza(opener){
     czOpener = opener || document.activeElement;
+    if(!czSuccess.hidden){
+      czShowSuccess(false);
+      czForm.reset();
+      czSubmit.disabled = false;
+      czSubmit.textContent = 'Invia la richiesta';
+    }
     czModal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     czDialog.scrollTop = 0;
@@ -2653,25 +2663,27 @@
         auto_preferite: czValue('auto_preferite'),
         link_annunci: czValue('link_annunci'),
         consenso_privacy: document.getElementById('czPrivacy').checked,
-        consenso_recesso: document.getElementById('czRecesso').checked,
         sito_web: czValue('sito_web')
       })
     })
     .then(function(r){ return r.json().then(function(data){ return { ok: r.ok, status: r.status, data: data }; }); })
     .then(function(result){
-      if(!result.ok || !result.data.url){
+      if(!result.ok || !result.data.ok){
         var fields = result.data && result.data.fields;
         var msg = fields ? fields[Object.keys(fields)[0]] : (result.data && result.data.error);
-        var se = new Error(msg || 'Errore sconosciuto'); se.fromServer = result.status < 500 || result.status === 502; throw se;
+        var se = new Error(msg || 'Errore sconosciuto'); se.fromServer = result.status < 500; throw se;
       }
+      // Solo a richiesta salvata, e solo se c'è il consenso ('Lead' resta alle ispezioni)
       if(window.AIConsent){
-        AIConsent.track('InitiateCheckout', { value: 29.99, currency: 'EUR', content_name: 'Consulenza scelta auto' });
+        AIConsent.track('Contact', { content_name: 'Scelta auto' });
       }
-      window.location.href = result.data.url;
+      czShowSuccess(true);
+      czDialog.scrollTop = 0;
+      czSuccess.focus();
     })
     .catch(function(err){
       czSubmit.disabled = false;
-      czSubmit.textContent = 'Continua al pagamento →';
+      czSubmit.textContent = 'Invia la richiesta';
       czError.textContent = (err && err.fromServer) ? err.message : 'Non siamo riusciti a inviare la richiesta. Riprova tra un momento oppure scrivici a info@autoinspecta.it.';
       czError.hidden = false;
     });
@@ -2738,7 +2750,7 @@
     },
     {
       q: "Potete aiutarmi anche prima di scegliere l'auto?",
-      a: "Sì, con la consulenza da 29,99 € ti aiutiamo a capire cosa cercare in base a come userai l'auto. La richiedi dal pulsante «Scopri come possiamo aiutarti», rispondendo a qualche domanda."
+      a: "Sì. Basta compilare il form dal pulsante «Compila il form»: rispondi a qualche domanda su come userai l'auto e ti ricontattiamo entro 24 ore per aiutarti a capire cosa cercare."
     }
   ];
 

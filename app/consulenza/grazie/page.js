@@ -2,9 +2,8 @@ import { adminClient } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe';
 import { settleConsulenzaSession } from '@/lib/consulenze';
 import Icon from '@/app/Icon';
-import { euro, CONSENSO_RECESSO } from '@/lib/format';
+import { euro } from '@/lib/format';
 import { CONSULENZA_PROSSIMI_PASSI } from '@/lib/email';
-import { retryConsulenzaPayment } from './actions';
 import PixelPurchase from './PixelPurchase';
 
 export const dynamic = 'force-dynamic';
@@ -68,27 +67,12 @@ export default async function ConsulenzaGrazie({ searchParams }) {
     );
   }
 
-  // Ritorno da Stripe con "Indietro": si puo' riprovare finche' la consulenza e' da pagare.
+  // Vecchi link di "pagamento annullato": da qui non si avvia più nessun pagamento.
   const id = typeof sp?.c === 'string' && UUID_RE.test(sp.c) ? sp.c : null;
   if (id) {
-    const { data: c } = await adminClient().from('consulenze').select('id, nome, prezzo, stato').eq('id', id).maybeSingle();
+    const { data: c } = await adminClient().from('consulenze').select('stato').eq('id', id).maybeSingle();
     if (c?.stato === 'in_attesa_pagamento') {
-      return (
-        <Message icon="card" title="Pagamento non completato">
-          <p className="muted">Ciao {c.nome}, la tua richiesta è salvata ma il pagamento non è andato a buon fine. Puoi riprovare quando vuoi.</p>
-          {sp?.errore && <div className="flash err">Si è verificato un errore. Riprova tra un momento.</div>}
-          <form action={retryConsulenzaPayment}>
-            <input type="hidden" name="id" value={c.id} />
-            <div className="consent">
-              <label>
-                <input type="checkbox" name="consenso_recesso" required />
-                <span>{CONSENSO_RECESSO} Ho letto e accetto i <a href="/termini.html" target="_blank" rel="noopener">Termini e condizioni</a>.</span>
-              </label>
-            </div>
-            <button className="btn btn-block" type="submit">Paga {euro(c.prezzo)}</button>
-          </form>
-        </Message>
-      );
+      return <Message icon="check" title="Richiesta ricevuta"><p className="muted">Ti ricontattiamo entro 24 ore.</p><a className="btn" href="/">Torna al sito</a></Message>;
     }
     if (c && ['pagato', 'completato'].includes(c.stato)) {
       return <Message icon="check" title="Pagamento già ricevuto"><p className="muted">{CONSULENZA_PROSSIMI_PASSI}</p></Message>;
