@@ -1,5 +1,5 @@
 import { requireAdmin } from '@/lib/admin';
-import { STATO_LABEL, formatDate } from '@/lib/format';
+import { STATO_LABEL, formatDate, autoLabel, nomeCliente } from '@/lib/format';
 import { toggleContattato } from './actions';
 
 const FILTRI = [
@@ -68,8 +68,8 @@ export default async function AdminHome({ searchParams }) {
       {leads?.map((l) => (
         <div className="lead-item" key={l.id}>
           <a className="lead-main" href={`/admin/leads/${l.id}`}>
-            <div className="lead-name">{l.nome} {l.cognome}</div>
-            <div className="lead-meta">{l.marca} {l.modello} {l.anno} · {l.comune_auto}</div>
+            <div className="lead-name">{nomeCliente(l)}</div>
+            <div className="lead-meta">{autoLabel(l)} · {l.comune_auto}</div>
             <div className="lead-meta small">{formatDate(l.created_at)}</div>
             <div className="lead-badges">
               <span className={`badge ${l.contattato ? 'b-green' : 'b-red'}`}>{l.contattato ? 'CONTATTATO' : 'NON CONTATTATO'}</span>

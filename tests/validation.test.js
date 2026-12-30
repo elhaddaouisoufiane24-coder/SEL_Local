@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normalizePhone, isValidEmail, validateLeadPayload, validateConsulenzaPayload, parseLinkAnnunci, whatsappNumber,
 } from '../lib/validation.js';
-import { CONSULENZA_STATO_LABEL } from '../lib/format.js';
+import { CONSULENZA_STATO_LABEL, autoLabel, nomeCliente } from '../lib/format.js';
 
 test('normalizePhone: formati italiani validi', () => {
   assert.equal(normalizePhone('333 1234567'), '+393331234567');
@@ -62,10 +62,43 @@ test('validateLeadPayload: consenso privacy obbligatorio', () => {
   }
 });
 
-test('validateLeadPayload: campi mancanti e anno fuori range', () => {
-  const r = validateLeadPayload({ ...base, nome: '', telefono: '123', anno: '1900', servizio: 'x', tipo_servizio: 'boh' });
-  assert.equal(r.ok, false);
-  assert.ok(r.errors.nome && r.errors.telefono && r.errors.anno && r.errors.tipo_servizio);
+const breve = {
+  marca: 'Fiat', modello: 'Panda', comune: 'Treviso', nome: 'Mario', telefono: '333 1234567', email: '', consenso_privacy: true,
+};
+
+test('validateLeadPayload: form breve, senza email', () => {
+  for (const email of ['', '   ', undefined]) {
+    const r = validateLeadPayload({ ...breve, email });
+    assert.equal(r.ok, true);
+    assert.deepEqual(r.data, {
+      nome: 'Mario', cognome: null, marca: 'Fiat', modello: 'Panda', anno: null, comune_auto: 'Treviso',
+      link_annuncio: null, tipo_servizio: null, telefono: '+393331234567', email: null,
+    });
+  }
+});
+
+test('validateLeadPayload: email facoltativa ma controllata se compilata', () => {
+  assert.equal(validateLeadPayload({ ...breve, email: 'Mario@Esempio.it' }).data.email, 'mario@esempio.it');
+  assert.ok(validateLeadPayload({ ...breve, email: 'mario@' }).errors.email);
+});
+
+test('validateLeadPayload: ogni campo obbligatorio mancante è segnalato', () => {
+  const r = validateLeadPayload({ email: '' });
+  assert.deepEqual(Object.keys(r.errors).sort(), ['comune_auto', 'consenso_privacy', 'marca', 'modello', 'nome', 'telefono']);
+});
+
+test('validateLeadPayload: anno e servizio non validi diventano null', () => {
+  const r = validateLeadPayload({ ...breve, anno: '1900', tipo_servizio: 'boh' });
+  assert.equal(r.data.anno, null);
+  assert.equal(r.data.tipo_servizio, null);
+});
+
+test('autoLabel e nomeCliente: niente "null" o "undefined"', () => {
+  const { data } = validateLeadPayload(breve);
+  assert.equal(autoLabel(data), 'Fiat Panda');
+  assert.equal(nomeCliente(data), 'Mario');
+  assert.equal(autoLabel({ ...data, anno: 2015 }), 'Fiat Panda 2015');
+  assert.equal(nomeCliente({ nome: 'Mario', cognome: 'Rossi' }), 'Mario Rossi');
 });
 
 test('validateLeadPayload: tronca campi troppo lunghi', () => {

@@ -711,29 +711,6 @@
     padding:40px;
   }
   @media(max-width:600px){ .form-wrap{padding:26px 20px;} }
-  .form-progress{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px 8px;
-    margin-bottom:32px;
-  }
-  .form-progress[hidden]{display:none;}
-  .form-progress-step{
-    font-size:13px;
-    font-weight:600;
-    color:var(--text-light);
-    transition:color .2s ease;
-  }
-  .form-progress-step:not(:last-child)::after{
-    content:'→';
-    margin-left:8px;
-    color:var(--border-hover);
-    font-weight:400;
-  }
-  .form-progress-step.active{color:var(--accent);}
-  .form-progress-step.done{color:var(--text);}
-  .form-step{display:none;}
-  .form-step.active{display:block;}
   .field{margin-bottom:20px;}
   .field-row{
     display:grid;
@@ -801,11 +778,6 @@
     cursor:not-allowed;
   }
   .combo{position:relative;}
-  .combo input[type="text"]:disabled{
-    background:var(--bg);
-    color:var(--gray-text);
-    cursor:not-allowed;
-  }
   .combo-list{
     position:absolute;
     z-index:20;
@@ -832,28 +804,7 @@
     line-height:1.3;
   }
   .combo-option.active{background:var(--accent-light); color:var(--accent);}
-  .combo-option-altro{
-    border-top:1px solid var(--border);
-    margin-top:4px;
-    padding-top:13px;
-    color:var(--gray-text);
-    font-weight:500;
-  }
   .combo-empty{padding:10px 12px; font-size:14px; color:var(--gray-text);}
-  .combo-altro-row{display:flex; gap:8px;}
-  .combo-altro-row input{flex:1;}
-  .combo-altro-back{
-    flex-shrink:0;
-    background:none;
-    border:1px solid var(--border);
-    border-radius:var(--radius-sm);
-    padding:0 14px;
-    font-size:13px;
-    color:var(--gray-text);
-    cursor:pointer;
-    white-space:nowrap;
-  }
-  .combo-altro-back:hover{color:var(--text); border-color:var(--text);}
   .field-error{font-size:12px; color:#dc2626; margin:6px 0 0 0;}
   .form-nav{
     display:flex;
@@ -1574,95 +1525,54 @@
     <p class="center section-lead">Compila il form: un tecnico specializzato AutoInspecta ti chiama entro 24 ore. La chiamata è gratuita e senza impegno.</p>
 
     <div class="form-wrap reveal">
-      <div class="form-progress">
-        <div class="form-progress-step active" id="progressStep1">1. L'auto</div>
-        <div class="form-progress-step" id="progressStep2">2. I tuoi dati</div>
-      </div>
-
       <form id="leadForm" novalidate>
         <input type="text" name="sito_web" id="sitoWeb" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <div class="form-step active" id="formStep1">
-          <div class="field-row">
-            <div class="field">
-              <label for="marcaInput">Marca</label>
-              <div class="combo" id="comboMarca">
-                <input type="text" id="marcaInput" placeholder="Cerca marca..." autocomplete="off" required data-combo-skip>
-                <input type="hidden" id="marcaValue" name="marca">
-                <ul class="combo-list" id="marcaList" hidden></ul>
-              </div>
-            </div>
-            <div class="field">
-              <label for="modelloInput">Modello</label>
-              <div class="combo" id="comboModello">
-                <input type="text" id="modelloInput" placeholder="Prima seleziona la marca" autocomplete="off" required disabled data-combo-skip>
-                <input type="hidden" id="modelloValue" name="modello">
-                <ul class="combo-list" id="modelloList" hidden></ul>
-              </div>
-            </div>
-            <div class="field">
-              <label for="annoAuto">Anno</label>
-              <select id="annoAuto" name="annoAuto" required>
-                <option value="" disabled selected>Anno</option>
-              </select>
+        <div class="field-row field-row-2">
+          <div class="field">
+            <label for="marcaInput">Marca</label>
+            <div class="combo" id="comboMarca">
+              <input type="text" id="marcaInput" name="marca" placeholder="Es. Volkswagen" autocomplete="off" maxlength="80" required>
+              <ul class="combo-list" id="marcaList" hidden></ul>
             </div>
           </div>
           <div class="field">
-            <label for="linkAnnuncio">Link all'annuncio <span class="optional-tag">(opzionale)</span></label>
-            <input type="text" id="linkAnnuncio" name="linkAnnuncio" placeholder="Incolla il link da AutoScout, Subito, ecc.">
-          </div>
-          <div class="field">
-            <label for="tipoServizio">Tipo di servizio</label>
-            <select id="tipoServizio" name="tipoServizio" required>
-              <option value="" disabled selected>Scegli un'opzione</option>
-              <option value="Andiamo a vederla insieme">Andiamo a vederla insieme</option>
-              <option value="Andiamo noi a vederla al posto tuo">Andiamo noi a vederla al posto tuo</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="comuneInput">Comune dove si trova l'auto</label>
-            <input type="text" id="comuneInput" name="comune" placeholder="Es. Verona" autocomplete="off" required>
-            <p class="field-hint">Ci serve per organizzare l'appuntamento. Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
-          </div>
-
-          <div class="form-nav">
-            <button type="button" class="btn btn-primary" id="btnStep1Continua">Continua</button>
+            <label for="modelloInput">Modello</label>
+            <div class="combo" id="comboModello">
+              <input type="text" id="modelloInput" name="modello" placeholder="Es. Golf" autocomplete="off" maxlength="80" required>
+              <ul class="combo-list" id="modelloList" hidden></ul>
+            </div>
           </div>
         </div>
+        <div class="field">
+          <label for="comuneInput">Comune dove si trova l'auto</label>
+          <input type="text" id="comuneInput" name="comune" placeholder="Es. Verona" autocomplete="off" maxlength="120" required>
+          <p class="field-hint">Ci serve per organizzare l'appuntamento. Rimborso chilometrico: 0,65 €/km, pedaggi inclusi.</p>
+        </div>
+        <div class="field">
+          <label for="nomeCliente">Nome</label>
+          <input type="text" id="nomeCliente" name="nome" placeholder="Es. Mario" autocomplete="given-name" maxlength="80" required>
+        </div>
+        <div class="field">
+          <label for="telefonoCliente">Numero di telefono</label>
+          <input type="tel" id="telefonoCliente" name="telefono" placeholder="Es. 333 1234567" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="field">
+          <label for="emailCliente">Indirizzo email <span class="optional-tag">(facoltativo)</span></label>
+          <input type="email" id="emailCliente" name="email" placeholder="mario.rossi@email.it" autocomplete="email">
+        </div>
 
-        <div class="form-step" id="formStep2">
-          <div class="field-row field-row-2">
-            <div class="field">
-              <label for="nomeCliente">Nome</label>
-              <input type="text" id="nomeCliente" name="nome" placeholder="Es. Mario" autocomplete="given-name" required>
-            </div>
-            <div class="field">
-              <label for="cognomeCliente">Cognome</label>
-              <input type="text" id="cognomeCliente" name="cognome" placeholder="Es. Rossi" autocomplete="family-name" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="telefonoCliente">Numero di telefono</label>
-            <input type="tel" id="telefonoCliente" name="telefono" placeholder="Es. 333 1234567" autocomplete="tel" inputmode="tel" required>
-          </div>
-          <div class="field">
-            <label for="emailCliente">Indirizzo email</label>
-            <input type="email" id="emailCliente" name="email" placeholder="mario.rossi@email.it" autocomplete="email" required>
-          </div>
+        <div class="consent">
+          <label for="consensoPrivacy">
+            <input type="checkbox" id="consensoPrivacy" name="consenso_privacy" required>
+            <span>Ho letto l'<a href="/privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato.</span>
+          </label>
+        </div>
 
-          <div class="consent">
-            <label for="consensoPrivacy">
-              <input type="checkbox" id="consensoPrivacy" name="consenso_privacy" required>
-              <span>Ho letto l'<a href="/privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per essere ricontattato.</span>
-            </label>
-          </div>
+        <p class="field-error" id="submitError" hidden></p>
 
-          <p class="field-error" id="submitError" hidden></p>
-
-          <div class="form-nav">
-            <button type="button" class="btn btn-outline" id="btnStep2Indietro">Indietro</button>
-            <button type="button" class="btn btn-primary" id="btnInvia">Richiedi la chiamata gratuita →</button>
-          </div>
+        <div class="form-nav">
+          <button type="button" class="btn btn-primary" id="btnInvia">Richiedi la chiamata gratuita</button>
         </div>
       </form>
 
@@ -2074,56 +1984,17 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   revealEls.forEach(function(el){ observer.observe(el); });
 
-  // ---- Form a 2 step: dati auto + dati cliente, invio a /api/submit-lead ----
+  // ---- Form richiesta ispezione: un solo passaggio, invio a /api/leads ----
   var form = document.getElementById('leadForm');
   var sitoWebInput = document.getElementById('sitoWeb');
-  var formStep1 = document.getElementById('formStep1');
-  var formStep2 = document.getElementById('formStep2');
-  var progressStep1 = document.getElementById('progressStep1');
-  var progressStep2 = document.getElementById('progressStep2');
-  var btnStep1Continua = document.getElementById('btnStep1Continua');
-  var btnStep2Indietro = document.getElementById('btnStep2Indietro');
   var btnInvia = document.getElementById('btnInvia');
   var formSuccess = document.getElementById('formSuccess');
   var formMicrocopy = document.getElementById('formMicrocopy');
-  var formProgress = document.querySelector('.form-progress');
   var submitError = document.getElementById('submitError');
-  var annoAutoSelect = document.getElementById('annoAuto');
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
   });
-
-  (function populateAnni(){
-    var currentYear = new Date().getFullYear();
-    for(var y = currentYear; y >= currentYear - 30; y--){
-      var opt = document.createElement('option');
-      opt.value = y;
-      opt.textContent = y;
-      annoAutoSelect.appendChild(opt);
-    }
-  })();
-
-  function goToFormStep(n){
-    formStep1.classList.toggle('active', n === 1);
-    formStep2.classList.toggle('active', n === 2);
-    progressStep1.classList.toggle('active', n === 1);
-    progressStep1.classList.toggle('done', n > 1);
-    progressStep2.classList.toggle('active', n === 2);
-    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function validateFields(container){
-    var valid = true;
-    container.querySelectorAll('input, select, textarea').forEach(function(f){
-      if(f.hasAttribute('data-combo-skip') || f.disabled) return;
-      if(!f.checkValidity()){
-        f.reportValidity();
-        valid = false;
-      }
-    });
-    return valid;
-  }
 
   function normalizeText(s){
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -2141,9 +2012,8 @@
     return carModelsPromise;
   }
 
-  // ---- Componente combobox riutilizzabile (marca, modello, comune) ----
+  // ---- Suggerimenti su un campo di testo libero (marca, modello): l'elenco aiuta, ma vale ciò che si scrive ----
   function createCombobox(opts){
-    var state = { resolved: null, altroMode: false };
     var currentItems = [];
     var activeIndex = -1;
 
@@ -2152,54 +2022,40 @@
       activeIndex = -1;
     }
 
-    function renderList(items, messageText){
-      currentItems = items;
-      opts.list.innerHTML = '';
-      var hasContent = false;
-      if(messageText){
-        var msgLi = document.createElement('li');
-        msgLi.className = 'combo-empty';
-        msgLi.textContent = messageText;
-        opts.list.appendChild(msgLi);
-        hasContent = true;
-      }
-      items.forEach(function(item){
-        var li = document.createElement('li');
-        li.className = 'combo-option' + (item.altro ? ' combo-option-altro' : '');
-        li.textContent = item.label;
-        li.addEventListener('mousedown', function(e){
-          e.preventDefault();
-          select(item);
-        });
-        opts.list.appendChild(li);
-        hasContent = true;
+    // Prima le voci che iniziano con il testo scritto, poi quelle che lo contengono
+    function matches(query){
+      var q = normalizeText(query);
+      var starts = [], contains = [];
+      opts.getItems().forEach(function(label){
+        var idx = normalizeText(label).indexOf(q);
+        if(idx === 0) starts.push(label);
+        else if(idx > 0) contains.push(label);
       });
-      activeIndex = -1;
-      opts.list.hidden = !hasContent;
+      return starts.concat(contains);
     }
 
-    function refresh(query){
-      if(state.altroMode) return;
-      var minChars = opts.minChars || 0;
-      if(query.length < minChars){
-        renderList([], null);
-        return;
+    function refresh(){
+      var message = opts.loadingMessage && opts.loadingMessage();
+      currentItems = message ? [] : matches(opts.input.value.trim());
+      opts.list.innerHTML = '';
+      if(message){
+        var msgLi = document.createElement('li');
+        msgLi.className = 'combo-empty';
+        msgLi.textContent = message;
+        opts.list.appendChild(msgLi);
       }
-      if(opts.isLoading && opts.isLoading()){
-        var loadingItems = opts.allowAltro ? [{ altro: true, label: opts.altroLabel || 'Altro / non in elenco' }] : [];
-        renderList(loadingItems, opts.loadingMessage || 'Caricamento...');
-        return;
-      }
-      var raw = opts.getItems(query) || [];
-      var messageText = null;
-      if(raw.length === 0 && opts.noResultsMessage && query.length > 0){
-        messageText = opts.noResultsMessage;
-      }
-      var items = raw.slice();
-      if(opts.allowAltro){
-        items.push({ altro: true, label: opts.altroLabel || 'Altro / non in elenco' });
-      }
-      renderList(items, messageText);
+      currentItems.forEach(function(label){
+        var li = document.createElement('li');
+        li.className = 'combo-option';
+        li.textContent = label;
+        li.addEventListener('mousedown', function(e){
+          e.preventDefault();
+          select(label);
+        });
+        opts.list.appendChild(li);
+      });
+      activeIndex = -1;
+      opts.list.hidden = !message && !currentItems.length;
     }
 
     function highlight(i){
@@ -2212,62 +2068,23 @@
       activeIndex = i;
     }
 
-    function select(item){
-      if(item.altro){
-        enterAltroMode();
-        return;
-      }
-      state.resolved = item;
-      opts.input.value = item.label;
+    function select(label){
+      opts.input.value = label;
+      opts.input.setCustomValidity('');
       close();
-      if(opts.onResolve) opts.onResolve(item);
+      if(opts.onChange) opts.onChange();
     }
 
-    function enterAltroMode(){
-      state.altroMode = true;
-      state.resolved = null;
-      opts.input.value = '';
-      opts.input.placeholder = opts.altroPlaceholder || 'Scrivi qui...';
-      close();
-      if(opts.onAltroEnter) opts.onAltroEnter();
-      opts.input.focus();
-    }
-
-    function exitAltroMode(){
-      state.altroMode = false;
-      opts.input.value = '';
-      opts.input.placeholder = opts.placeholder || '';
-      if(opts.onAltroExit) opts.onAltroExit();
-      refresh('');
-      opts.input.focus();
-    }
-
-    function invalidate(){
-      if(state.resolved){
-        state.resolved = null;
-        if(opts.onInvalidate) opts.onInvalidate();
-      }
-    }
-
-    opts.input.addEventListener('focus', function(){
-      if(state.altroMode) return;
-      refresh(opts.input.value.trim());
-    });
-
+    opts.input.addEventListener('focus', refresh);
+    opts.input.addEventListener('blur', close);
     opts.input.addEventListener('input', function(){
-      if(state.altroMode){
-        if(opts.onAltroInput) opts.onAltroInput(opts.input.value);
-        return;
-      }
-      invalidate();
-      refresh(opts.input.value.trim());
+      if(opts.onChange) opts.onChange();
+      refresh();
     });
-
     opts.input.addEventListener('keydown', function(e){
-      if(state.altroMode) return;
       if(e.key === 'Escape'){ close(); return; }
-      if(opts.list.hidden && e.key === 'ArrowDown'){
-        refresh(opts.input.value.trim());
+      if(opts.list.hidden){
+        if(e.key === 'ArrowDown') refresh();
         return;
       }
       var count = currentItems.length;
@@ -2278,193 +2095,57 @@
       } else if(e.key === 'ArrowUp'){
         e.preventDefault();
         highlight((activeIndex - 1 + count) % count);
-      } else if(e.key === 'Enter'){
-        if(activeIndex >= 0 && currentItems[activeIndex]){
-          e.preventDefault();
-          select(currentItems[activeIndex]);
-        }
+      } else if(e.key === 'Enter' && activeIndex >= 0){
+        e.preventDefault();
+        select(currentItems[activeIndex]);
       }
     });
 
-    document.addEventListener('click', function(e){
-      if(opts.wrap && !opts.wrap.contains(e.target)){
-        close();
-      }
-    });
-
-    return {
-      isResolved: function(){ return !!state.resolved || (state.altroMode && opts.input.value.trim().length > 0); },
-      isAltro: function(){ return state.altroMode; },
-      getValue: function(){
-        if(state.altroMode) return opts.input.value.trim();
-        return state.resolved ? state.resolved.label : '';
-      },
-      getResolvedItem: function(){ return state.resolved; },
-      hardReset: function(){
-        state.resolved = null;
-        state.altroMode = false;
-        opts.input.value = '';
-        close();
-      },
-      enterAltroMode: enterAltroMode,
-      exitAltroMode: exitAltroMode,
-      refreshNow: function(){ refresh(opts.input.value.trim()); }
-    };
+    return { refresh: refresh };
   }
 
-  // ---- Marca ----
   var marcaInput = document.getElementById('marcaInput');
-  var marcaList = document.getElementById('marcaList');
-  var comboMarcaWrap = document.getElementById('comboMarca');
+  var modelloInput = document.getElementById('modelloInput');
+  var comuneInput = document.getElementById('comuneInput');
+  var nomeInput = document.getElementById('nomeCliente');
+  var marcaNota = null;      // marca riconosciuta nell'elenco, anche se scritta a mano
+
+  function updateMarca(){
+    if(!carModelsData) return;
+    var q = normalizeText(marcaInput.value.trim());
+    var trovata = Object.keys(carModelsData).find(function(b){ return normalizeText(b) === q; }) || null;
+    // Cambiando marca, il modello di quella precedente non vale più
+    if(marcaNota && trovata !== marcaNota) modelloInput.value = '';
+    marcaNota = trovata;
+  }
 
   var marcaCombo = createCombobox({
     input: marcaInput,
-    list: marcaList,
-    wrap: comboMarcaWrap,
-    allowAltro: true,
-    altroLabel: 'Altro / non in elenco',
-    altroPlaceholder: 'Scrivi la marca',
-    placeholder: 'Cerca marca...',
-    isLoading: function(){ return !carModelsData; },
-    loadingMessage: 'Caricamento marche...',
-    getItems: function(query){
-      if(!carModelsData) return [];
-      var brands = Object.keys(carModelsData).sort(function(a, b){ return a.localeCompare(b, 'it'); });
-      var q = normalizeText(query);
-      if(!q) return brands.map(function(b){ return { label: b, value: b }; });
-      var starts = [], contains = [];
-      brands.forEach(function(b){
-        var nb = normalizeText(b);
-        var idx = nb.indexOf(q);
-        if(idx === 0) starts.push(b);
-        else if(idx > 0) contains.push(b);
-      });
-      return starts.concat(contains).map(function(b){ return { label: b, value: b }; });
+    list: document.getElementById('marcaList'),
+    loadingMessage: function(){ return carModelsData ? '' : 'Caricamento marche...'; },
+    getItems: function(){
+      return Object.keys(carModelsData).sort(function(a, b){ return a.localeCompare(b, 'it'); });
     },
-    onResolve: function(item){ setModelloForBrand(item.value); },
-    onInvalidate: function(){ lockModello(); },
-    onAltroEnter: function(){ forceModelloAltro(); },
-    onAltroExit: function(){ lockModello(); }
+    onChange: updateMarca
+  });
+
+  createCombobox({
+    input: modelloInput,
+    list: document.getElementById('modelloList'),
+    getItems: function(){ return (marcaNota && carModelsData[marcaNota]) || []; }
   });
 
   marcaInput.addEventListener('focus', function(){
-    if(!carModelsData){
-      loadCarModels().then(function(){ marcaCombo.refreshNow(); });
-    }
-  });
-
-  // "Cambia" per tornare dalla marca libera alla ricerca
-  var marcaAltroBack = document.createElement('button');
-  marcaAltroBack.type = 'button';
-  marcaAltroBack.className = 'combo-altro-back';
-  marcaAltroBack.textContent = 'Cerca';
-  marcaAltroBack.hidden = true;
-  comboMarcaWrap.appendChild(marcaAltroBack);
-  marcaAltroBack.addEventListener('click', function(){
-    marcaAltroBack.hidden = true;
-    marcaCombo.exitAltroMode();
-  });
-
-  // ---- Modello (dipende dalla marca) ----
-  var modelloInput = document.getElementById('modelloInput');
-  var modelloList = document.getElementById('modelloList');
-  var comboModelloWrap = document.getElementById('comboModello');
-  var currentModelloList = [];
-
-  var modelloCombo = createCombobox({
-    input: modelloInput,
-    list: modelloList,
-    wrap: comboModelloWrap,
-    allowAltro: true,
-    altroLabel: 'Altro / non in elenco',
-    altroPlaceholder: 'Scrivi il modello',
-    placeholder: 'Cerca modello...',
-    getItems: function(query){
-      var q = normalizeText(query);
-      if(!q) return currentModelloList.map(function(m){ return { label: m, value: m }; });
-      var starts = [], contains = [];
-      currentModelloList.forEach(function(m){
-        var nm = normalizeText(m);
-        var idx = nm.indexOf(q);
-        if(idx === 0) starts.push(m);
-        else if(idx > 0) contains.push(m);
-      });
-      return starts.concat(contains).map(function(m){ return { label: m, value: m }; });
-    },
-    onAltroEnter: function(){ modelloAltroBack.hidden = false; },
-    onAltroExit: function(){ modelloAltroBack.hidden = true; }
-  });
-
-  var modelloAltroBack = document.createElement('button');
-  modelloAltroBack.type = 'button';
-  modelloAltroBack.className = 'combo-altro-back';
-  modelloAltroBack.textContent = 'Cerca';
-  modelloAltroBack.hidden = true;
-  comboModelloWrap.appendChild(modelloAltroBack);
-  modelloAltroBack.addEventListener('click', function(){
-    modelloAltroBack.hidden = true;
-    modelloCombo.exitAltroMode();
-  });
-
-  function lockModello(){
-    modelloCombo.hardReset();
-    modelloAltroBack.hidden = true;
-    currentModelloList = [];
-    modelloInput.disabled = true;
-    modelloInput.placeholder = 'Prima seleziona la marca';
-  }
-
-  function setModelloForBrand(brand){
-    currentModelloList = (carModelsData && carModelsData[brand]) || [];
-    modelloCombo.hardReset();
-    modelloAltroBack.hidden = true;
-    modelloInput.disabled = false;
-    modelloInput.placeholder = 'Cerca modello...';
-  }
-
-  function forceModelloAltro(){
-    currentModelloList = [];
-    modelloInput.disabled = false;
-    modelloCombo.hardReset();
-    modelloCombo.enterAltroMode();
-  }
-
-  var comuneInput = document.getElementById('comuneInput');
-
-  function validateStep1(){
-    var valid = validateFields(formStep1);
-
-    if(!marcaCombo.isResolved()){
-      valid = false;
-      marcaInput.setCustomValidity(marcaInput.value.trim() ? 'Seleziona la marca dall\'elenco oppure scegli "Altro / non in elenco".' : 'Seleziona la marca.');
-      marcaInput.reportValidity();
-    } else {
-      marcaInput.setCustomValidity('');
-    }
-
-    if(valid && !modelloCombo.isResolved()){
-      valid = false;
-      modelloInput.setCustomValidity(modelloInput.value.trim() ? 'Seleziona il modello dall\'elenco oppure scegli "Altro / non in elenco".' : 'Seleziona il modello.');
-      modelloInput.reportValidity();
-    } else if(modelloCombo.isResolved()){
-      modelloInput.setCustomValidity('');
-    }
-
-    return valid;
-  }
-
-  if(btnStep1Continua){
-    btnStep1Continua.addEventListener('click', function(){
-      if(!validateStep1()) return;
-      goToFormStep(2);
+    if(carModelsData) return;
+    loadCarModels().then(function(){
+      updateMarca();
+      if(document.activeElement === marcaInput) marcaCombo.refresh();
+    }).catch(function(){
+      // Elenco non disponibile: si scrive a mano, e al prossimo focus si riprova
+      carModelsPromise = null;
+      document.getElementById('marcaList').hidden = true;
     });
-  }
-
-  if(btnStep2Indietro){
-    btnStep2Indietro.addEventListener('click', function(){
-      goToFormStep(1);
-    });
-  }
+  });
 
   // Telefono: 8-15 cifre, con eventuale prefisso internazionale e separatori comuni
   function isValidPhone(v){
@@ -2480,31 +2161,30 @@
   var telefonoInput = document.getElementById('telefonoCliente');
   var emailInput = document.getElementById('emailCliente');
 
-  function validateStep2(){
-    var valid = validateFields(formStep2);
-    if(!valid) return false;
-    if(!isValidPhone(telefonoInput.value)){
-      telefonoInput.setCustomValidity('Inserisci un numero di telefono valido (es. 333 1234567).');
-      telefonoInput.reportValidity();
-      return false;
+  [marcaInput, modelloInput, comuneInput, nomeInput, telefonoInput, emailInput].forEach(function(f){
+    f.addEventListener('input', function(){ f.setCustomValidity(''); });
+  });
+
+  // Si segnala solo il primo campo non valido
+  function validateLead(){
+    [marcaInput, modelloInput, comuneInput, nomeInput].forEach(function(f){
+      f.setCustomValidity(f.value.trim() ? '' : 'Compila questo campo.');
+    });
+    telefonoInput.setCustomValidity(isValidPhone(telefonoInput.value) ? '' : 'Inserisci un numero di telefono valido (es. 333 1234567).');
+    var email = emailInput.value.trim();
+    emailInput.setCustomValidity(!email || isValidEmail(email) ? '' : 'Inserisci un indirizzo email valido, oppure lascia vuoto.');
+    var fields = form.querySelectorAll('input:not(.hp-field)');
+    for(var i = 0; i < fields.length; i++){
+      if(!fields[i].checkValidity()){ fields[i].reportValidity(); return false; }
     }
-    telefonoInput.setCustomValidity('');
-    if(!isValidEmail(emailInput.value)){
-      emailInput.setCustomValidity('Inserisci un indirizzo email valido.');
-      emailInput.reportValidity();
-      return false;
-    }
-    emailInput.setCustomValidity('');
     return true;
   }
-  telefonoInput.addEventListener('input', function(){ telefonoInput.setCustomValidity(''); });
-  emailInput.addEventListener('input', function(){ emailInput.setCustomValidity(''); });
 
   if(btnInvia){
     btnInvia.addEventListener('click', function(){
       if(btnInvia.disabled) return;
       submitError.hidden = true;
-      if(!validateStep2()) return;
+      if(!validateLead()) return;
 
       btnInvia.disabled = true;
       btnInvia.textContent = 'Invio in corso...';
@@ -2513,16 +2193,12 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nome: document.getElementById('nomeCliente').value.trim(),
-          cognome: document.getElementById('cognomeCliente').value.trim(),
+          marca: marcaInput.value.trim(),
+          modello: modelloInput.value.trim(),
+          comune: comuneInput.value.trim(),
+          nome: nomeInput.value.trim(),
           telefono: telefonoInput.value.trim(),
           email: emailInput.value.trim(),
-          link_annuncio: document.getElementById('linkAnnuncio').value.trim(),
-          marca: marcaCombo.getValue(),
-          modello: modelloCombo.getValue(),
-          anno: annoAutoSelect.value,
-          tipo_servizio: document.getElementById('tipoServizio').value,
-          comune: comuneInput.value.trim(),
           consenso_privacy: document.getElementById('consensoPrivacy').checked,
           sito_web: sitoWebInput.value
         })
@@ -2534,18 +2210,17 @@
         if(window.AIConsent){
           AIConsent.track('Lead', {
             content_name: 'Richiesta ispezione',
-            content_category: document.getElementById('tipoServizio').value
+            content_category: 'Ispezione'
           });
         }
         form.hidden = true;
-        formProgress.hidden = true;
         formMicrocopy.hidden = true;
         formSuccess.hidden = false;
         formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
       .catch(function(err){
         btnInvia.disabled = false;
-        btnInvia.textContent = 'Richiedi la chiamata gratuita →';
+        btnInvia.textContent = 'Richiedi la chiamata gratuita';
         submitError.textContent = (err && err.fromServer) ? err.message : 'Non siamo riusciti a inviare la richiesta. Riprova tra un momento oppure scrivici a info@autoinspecta.it.';
         submitError.hidden = false;
       });

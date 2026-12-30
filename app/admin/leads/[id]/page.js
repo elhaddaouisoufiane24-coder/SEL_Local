@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin';
-import { euro, formatDate, formatDateTime, siteUrl, SERVIZIO_LABEL, STATO_LABEL } from '@/lib/format';
+import { euro, formatDate, formatDateTime, siteUrl, SERVIZIO_LABEL, STATO_LABEL, autoLabel, nomeCliente } from '@/lib/format';
 import { whatsappNumber } from '@/lib/validation';
 import {
   toggleContattato, saveNote, saveRimborso, generateLink, sendLinkByEmail, setStato,
@@ -19,9 +19,9 @@ export default async function LeadPage({ params, searchParams }) {
   const linkValido = l.token_prenotazione && l.token_scadenza && new Date(l.token_scadenza) > new Date();
   const url = linkValido ? `${siteUrl()}/prenota/${l.token_prenotazione}` : null;
   const wa = whatsappNumber(l.telefono);
-  const waLeadText = `Ciao ${l.nome}, sono di AutoInspecta: ti scrivo per la tua richiesta di controllo su ${l.marca} ${l.modello} ${l.anno}.`;
+  const waLeadText = `Ciao ${l.nome}, sono di AutoInspecta: ti scrivo per la tua richiesta di controllo su ${autoLabel(l)}.`;
   const waLinkText = url
-    ? `Ciao ${l.nome}, qui AutoInspecta. Ecco il link per pagare (${euro(l.totale)}) e scegliere giorno e ora del controllo di ${l.marca} ${l.modello} ${l.anno}: ${url}`
+    ? `Ciao ${l.nome}, qui AutoInspecta. Ecco il link per pagare (${euro(l.totale)}) e scegliere giorno e ora del controllo di ${autoLabel(l)}: ${url}`
     : '';
 
   return (
@@ -31,7 +31,7 @@ export default async function LeadPage({ params, searchParams }) {
       {sp?.err && <div className="flash err">{sp.err}</div>}
 
       <div className="card">
-        <h1>{l.nome} {l.cognome}</h1>
+        <h1>{nomeCliente(l)}</h1>
         <div className="lead-badges" style={{ marginBottom: 14 }}>
           <span className={`badge ${l.contattato ? 'b-green' : 'b-red'}`}>{l.contattato ? 'CONTATTATO' : 'NON CONTATTATO'}</span>
           <span className="badge b-blue">{STATO_LABEL[l.stato]}</span>
@@ -62,10 +62,10 @@ export default async function LeadPage({ params, searchParams }) {
         <dl className="kv">
           <dt>Ricevuta</dt><dd>{formatDate(l.created_at)}</dd>
           <dt>Telefono</dt><dd>{l.telefono}</dd>
-          <dt>Email</dt><dd>{l.email}</dd>
-          <dt>Auto</dt><dd>{l.marca} {l.modello} {l.anno}</dd>
+          <dt>Email</dt><dd>{l.email || '—'}</dd>
+          <dt>Auto</dt><dd>{autoLabel(l)}</dd>
           <dt>Comune</dt><dd>{l.comune_auto}</dd>
-          <dt>Servizio</dt><dd>{SERVIZIO_LABEL[l.tipo_servizio]}</dd>
+          <dt>Servizio</dt><dd>{SERVIZIO_LABEL[l.tipo_servizio] || '—'}</dd>
           <dt>Annuncio</dt><dd>{l.link_annuncio ? <a href={l.link_annuncio} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)' }}>{l.link_annuncio}</a> : '—'}</dd>
           <dt>Privacy</dt><dd>{l.consenso_privacy ? `Accettata il ${formatDate(l.consenso_privacy_at)}` : 'Non registrata'}</dd>
           {l.pagato_at && (<><dt>Pagato il</dt><dd>{formatDate(l.pagato_at)}</dd></>)}
@@ -105,10 +105,12 @@ export default async function LeadPage({ params, searchParams }) {
             <>
               <div className="linkbox">{url}<br /><span className="muted">Scade il {formatDate(l.token_scadenza)}</span></div>
               <div className="actions" style={{ marginBottom: 10 }}>
-                <form action={sendLinkByEmail}>
-                  <input type="hidden" name="id" value={l.id} />
-                  <button className="btn btn-block" type="submit">Invia via email</button>
-                </form>
+                {l.email && (
+                  <form action={sendLinkByEmail}>
+                    <input type="hidden" name="id" value={l.id} />
+                    <button className="btn btn-block" type="submit">Invia via email</button>
+                  </form>
+                )}
                 <WhatsappSend id={l.id} href={`https://wa.me/${wa}?text=${encodeURIComponent(waLinkText)}`} />
               </div>
             </>

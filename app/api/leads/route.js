@@ -65,7 +65,7 @@ export async function POST(request) {
   }
 
   // La lead e' salvata: le email non devono mai far fallire la richiesta.
-  await Promise.allSettled([notifyNewLead(lead), confirmToCustomer(lead)]);
+  await Promise.allSettled([notifyNewLead(lead), lead.email ? confirmToCustomer(lead) : null]);
 
   return NextResponse.json({ ok: true });
 }

@@ -90,6 +90,7 @@ export async function sendLinkByEmail(formData) {
   const { supabase } = await requireAdmin();
   const id = String(formData.get('id'));
   const { lead, url } = await leadWithValidLink(supabase, id);
+  if (!lead.email) redirect(`/admin/leads/${id}?err=${encodeURIComponent('Il cliente non ha lasciato l\'email: usa WhatsApp')}`);
   const res = await sendBookingLink(lead, url);
   if (!res.ok) redirect(`/admin/leads/${id}?err=${encodeURIComponent('Invio email non riuscito')}`);
   await supabase.from('leads').update({ stato: 'link_inviato' }).eq('id', id);
