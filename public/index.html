@@ -2690,6 +2690,24 @@
   });
 
 
+  // ---- Inizio compilazione dei form (solo Google Analytics, solo con il consenso) ----
+  // Un evento per form a ogni caricamento della pagina, al primo campo compilato davvero:
+  // aprire il form o entrare in un campo non basta. Non si invia nulla di ciò che viene scritto.
+  function trackFormStart(formEl, eventName){
+    var sent = false;
+    function started(e){
+      if(sent || e.target.classList.contains('hp-field')) return;
+      if(e.type === 'mousedown' && !e.target.closest('.combo-option')) return;
+      if(window.AIConsent && AIConsent.trackGA) sent = AIConsent.trackGA(eventName);
+    }
+    formEl.addEventListener('input', started);
+    formEl.addEventListener('change', started);
+    // Marca e modello scelti dall'elenco senza digitare (in cattura: la selezione svuota l'elenco)
+    formEl.addEventListener('mousedown', started, true);
+  }
+  trackFormStart(form, 'inizio_form_ispezione');
+  trackFormStart(czForm, 'inizio_form_consulenza');
+
   // ---- FAQ accordion ----
   var faqData = [
     {

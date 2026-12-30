@@ -4,7 +4,8 @@
 // La scelta resta in un cookie tecnico per 6 mesi.
 // API: AIConsent.open() riapre le preferenze, AIConsent.track(evento, parametri) invia
 // un evento standard ai servizi attivi (Pixel e/o GA4), AIConsent.onMarketing(fn) esegue fn quando
-// il Pixel si attiva, AIConsent.onAny(fn) esegue fn quando si attiva almeno un servizio.
+// il Pixel si attiva, AIConsent.onAny(fn) esegue fn quando si attiva almeno un servizio,
+// AIConsent.trackGA(evento) invia un evento solo a GA4.
 (function(){
   "use strict";
 
@@ -144,6 +145,13 @@
     if(gaLoaded && typeof window.gtag === 'function' && GA_EVENTS[event]) window.gtag('event', GA_EVENTS[event], params || {});
   }
 
+  // Evento solo per Google Analytics (non va a Meta). Restituisce false se GA non è attivo.
+  function trackGA(name){
+    if(!gaLoaded || typeof window.gtag !== 'function') return false;
+    window.gtag('event', name);
+    return true;
+  }
+
   // ---- Banner ----
   var CSS = '' +
     '.ck-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#1a1a1a;' +
@@ -277,7 +285,7 @@
     if(!c) open();
   }
 
-  window.AIConsent = { open: open, track: track, onMarketing: onMarketing, onAny: onAny, hasMarketing: function(){ var c = readChoice(); return !!(c && c.marketing); } };
+  window.AIConsent = { open: open, track: track, trackGA: trackGA, onMarketing: onMarketing, onAny: onAny, hasMarketing: function(){ var c = readChoice(); return !!(c && c.marketing); } };
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
