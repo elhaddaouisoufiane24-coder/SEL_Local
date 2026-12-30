@@ -1,6 +1,6 @@
-// AutoInspecta: banner cookie, Meta Pixel e Google Analytics 4 (Linee guida Garante, 10 giugno 2021).
-// Il Pixel viene caricato SOLO dopo il consenso "marketing", Google Analytics SOLO dopo il consenso
-// "statistiche". Nessun consenso = nessuno script di Meta o Google, nessun cookie _fbp/_fbc/_ga.
+// AutoInspecta: banner cookie, Meta Pixel, Google Analytics 4 e Microsoft Clarity (Linee guida Garante, 10 giugno 2021).
+// Il Pixel viene caricato SOLO dopo il consenso "marketing", Google Analytics e Clarity SOLO dopo il consenso
+// "statistiche". Nessun consenso = nessuno script di Meta, Google o Microsoft, nessun cookie _fbp/_fbc/_ga/_clck/_clsk.
 // La scelta resta in un cookie tecnico per 6 mesi.
 // API: AIConsent.open() riapre le preferenze, AIConsent.track(evento, parametri) invia
 // un evento standard ai servizi attivi (Pixel e/o GA4), AIConsent.onMarketing(fn) esegue fn quando
@@ -10,8 +10,9 @@
 
   var PIXEL_ID = '926497990533064';
   var GA_ID = 'G-KJG63QH0XE';
+  var CLARITY_ID = '101a5zzzeb8';                 // ID progetto Microsoft Clarity; vuoto = Clarity non viene caricato
   var COOKIE = 'ai_consent';
-  var VERSION = 2;                       // da incrementare se cambiano le finalità: il banner ricompare
+  var VERSION = 3;                       // da incrementare se cambiano le finalità: il banner ricompare
   var MAX_AGE = 60 * 60 * 24 * 180;      // 6 mesi
 
   // ---- Scelta salvata ----
@@ -100,6 +101,34 @@
     });
   }
 
+  // ---- Microsoft Clarity ----
+  var clarityLoaded = false;
+
+  function loadClarity(){
+    if(clarityLoaded || !CLARITY_ID) return;
+    clarityLoaded = true;
+    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    // Consenso solo alle statistiche: l'uso pubblicitario resta sempre negato.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CLARITY_ID);
+    document.head.appendChild(s);
+  }
+
+  // Alla revoca: si nega il consenso a Clarity, si cancellano i suoi cookie e si ricarica la pagina.
+  function removeClarityCookies(){
+    if(clarityLoaded && typeof window.clarity === 'function'){
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    }
+    var parts = location.hostname.split('.');
+    var domains = [''];
+    for(var i = 0; i < parts.length - 1; i++) domains.push('; Domain=.' + parts.slice(i).join('.'));
+    ['_clck', '_clsk'].forEach(function(name){
+      domains.forEach(function(d){ document.cookie = name + '=; Max-Age=0; Path=/' + d; });
+    });
+  }
+
   var GA_EVENTS = { Lead: 'generate_lead', Contact: 'contact', InitiateCheckout: 'begin_checkout', Purchase: 'purchase' };
 
   var onAnyQueue = [];
@@ -155,14 +184,14 @@
     root.innerHTML =
       '<button type="button" class="ck-close" data-ck="reject" aria-label="Chiudi e rifiuta i cookie non necessari">✕</button>' +
       '<p class="ck-title" id="ckTitle">Cookie su questo sito</p>' +
-      '<p class="ck-text" id="ckText">Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso usiamo anche Google Analytics, per capire in forma aggregata come viene usato il sito, ' +
+      '<p class="ck-text" id="ckText">Usiamo cookie tecnici necessari al funzionamento del sito. Con il tuo consenso usiamo anche Google Analytics e Microsoft Clarity, per capire come viene usato il sito (Clarity registra clic, scorrimento e movimenti sulla pagina), ' +
         'e il Meta Pixel, per misurare l\'efficacia delle nostre pubblicità su Facebook e Instagram. ' +
         'Chiudendo con la ✕ rifiuti i cookie non necessari. Puoi cambiare idea in qualsiasi momento dal link ' +
         '"Preferenze cookie" in fondo alla pagina. <a href="/cookie-policy.html">Cookie Policy</a></p>' +
       '<div class="ck-prefs" id="ckPrefs" hidden>' +
         '<label class="ck-row"><span><strong>Tecnici</strong><span>Necessari al funzionamento e a ricordare la tua scelta. Sempre attivi.</span></span>' +
           '<input type="checkbox" checked disabled></label>' +
-        '<label class="ck-row" for="ckStats"><span><strong>Statistiche (Google Analytics)</strong><span>Ci dicono, in forma aggregata, quante persone visitano il sito e quali pagine guardano.</span></span>' +
+        '<label class="ck-row" for="ckStats"><span><strong>Statistiche (Google Analytics e Microsoft Clarity)</strong><span>Ci dicono quante persone visitano il sito, quali pagine guardano e come le usano, anche con la registrazione di clic e scorrimento. Quello che scrivi nei moduli è oscurato.</span></span>' +
           '<input type="checkbox" id="ckStats"></label>' +
         '<label class="ck-row" for="ckMarketing"><span><strong>Marketing (Meta Pixel)</strong><span>Misurano visite e richieste arrivate dalle inserzioni Meta.</span></span>' +
           '<input type="checkbox" id="ckMarketing"></label>' +
@@ -209,17 +238,17 @@
   }
 
   function decide(marketing, stats){
-    var revoke = (pixelLoaded && !marketing) || (gaLoaded && !stats);
+    var revoke = (pixelLoaded && !marketing) || ((gaLoaded || clarityLoaded) && !stats);
     saveChoice(marketing, stats);
     root.hidden = true;
     if(revoke){
       if(!marketing) removeMetaCookies();
-      if(!stats) removeGACookies();
+      if(!stats){ removeGACookies(); removeClarityCookies(); }
       location.reload();
       return;
     }
     if(marketing) loadPixel();
-    if(stats) loadGA();
+    if(stats){ loadGA(); loadClarity(); }
     flushAny();
   }
 
@@ -243,7 +272,7 @@
 
     var c = readChoice();
     if(c && c.marketing) loadPixel();
-    if(c && c.stats) loadGA();
+    if(c && c.stats){ loadGA(); loadClarity(); }
     flushAny();
     if(!c) open();
   }
